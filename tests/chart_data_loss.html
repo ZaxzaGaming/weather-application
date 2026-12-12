@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chart data loss tests</title>
+    <script>
+        window.WeatherPreferences = {
+            ready: new Promise(() => {}),
+            get: () => ({windSpeedUnit: "kts"})
+        };
+    </script>
+    <script src="../speed-units.js"></script>
+    <script src="../app.js"></script>
+    <script src="chart_data_loss.js"></script>
+</head>
+<body>
+    <pre id="result">Running tests...</pre>
+    <script>
+        try {
+            const result = testChartDataLoss();
+            document.getElementById("result").textContent =
+                `PASS: ${result.assertions} assertions`;
+        } catch(error) {
+            document.getElementById("result").textContent = `FAIL: ${error.message}`;
+            throw error;
+        }
+    </script>
+</body>
+</html>

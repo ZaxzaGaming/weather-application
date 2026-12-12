@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <title>Weather Alert Settings | Hebrides Range</title>
+    <script src="theme.js"></script>
+    <script src="app-version.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <a href="reports.html">Reports</a>
+            <a class="nav-current" href="settings.html" aria-current="page">Settings</a>
+            <a href="preferences.html">Preferences</a>
+            <a href="users.html">Users</a>
+        </nav>
+    </header>
+
+    <main class="dashboard settings-page">
+        <nav class="settings-jump" role="tablist" aria-label="Settings sections">
+            <a role="tab" href="#locations-section">Locations &amp; Equipment</a>
+            <a role="tab" href="#collector-section">Live Data Collector</a>
+            <a role="tab" href="#maintenance-section">Data Retention &amp; Backups</a>
+            <a role="tab" href="#server-section">Server Control</a>
+        </nav>
+        <section id="locations-section" class="widget station-config-widget">
+            <h2>Locations &amp; Equipment <button type="button" class="info-button" data-help="locations" aria-label="Help: Locations and Equipment" title="Help">i</button></h2>
+            <div class="button-row">
+                <button type="button" id="saveStationConfig">Save location</button>
+                <button type="button" id="addStationConfig">Add location</button>
+                <button type="button" id="deleteStationConfig" class="danger-button">Delete location</button>
+                <span id="stationConfigMessage" class="status-message" role="status" aria-live="polite"></span>
+            </div>
+            <div class="station-config-grid">
+                <div class="setting-row">
+                    <label for="stationConfigSelect">Location</label>
+                    <select id="stationConfigSelect"></select>
+                </div>
+                <div class="setting-row">
+                    <label for="stationConfigName">Display name</label>
+                    <input id="stationConfigName" type="text" maxlength="80">
+                </div>
+                <div class="setting-row">
+                    <label for="stationDataSource">Data source</label>
+                    <select id="stationDataSource">
+                        <option value="simulator">Diagnostic simulator (10-minute history)</option>
+                        <option value="live">Live sensor collector</option>
+                    </select>
+                </div>
+                <label class="station-enabled-toggle" for="stationConfigEnabled">
+                    <input id="stationConfigEnabled" type="checkbox">
+                    <span>Location enabled</span>
+                </label>
+            </div>
+
+            <fieldset class="station-device-options">
+                <legend>Installed equipment <button type="button" class="info-button" data-help="equipment" aria-label="Help: Installed equipment" title="Help">i</button></legend>
+                <label><input type="checkbox" value="WindSonic" data-device-option> WindSonic anemometer</label>
+                <label><input type="checkbox" value="Boltek EFM-100" data-device-option> Boltek EFM-100</label>
+                <label><input type="checkbox" value="MaxiMet GMX300" data-device-option> MaxiMet GMX300</label>
+            </fieldset>
+
+            <fieldset class="sensor-network-settings">
+                <legend>Live sensor endpoints <button type="button" class="info-button" data-help="endpoints" aria-label="Help: Live sensor endpoints" title="Help">i</button></legend>
+                <p>Use addresses, ports, and protocols from the sensor or gateway documentation. These settings do not configure switches or install a collector. Do not enter passwords here.</p>
+                <details class="nport-help">
+                    <summary>Reading sensors through a MOXA NPort</summary>
+                    <p>A MOXA NPort carries each sensor's serial stream over TCP/IP. Gather this information first.</p>
+                    <h3>From the NPort</h3>
+                    <ul>
+                        <li><strong>IP address</strong> on the sensor VLAN, with subnet mask and gateway. The collector computer must be able to reach that subnet.</li>
+                        <li><strong>TCP port per serial port</strong>: usually 4001 for serial port 1, 4002 for port 2, and so on. Confirm in the NPort web console.</li>
+                        <li><strong>Operation mode</strong>: TCP Server (NPort listens, collector connects; simplest), TCP Client (NPort connects out, collector must listen), or Real COM / Virtual COM (Windows COM port via the MOXA driver).</li>
+                        <li><strong>Serial settings</strong> matching the sensor: baud rate, data bits, parity, stop bits, and interface (RS-232, RS-422 or RS-485).</li>
+                    </ul>
+                    <h3>From each sensor's manual</h3>
+                    <ul>
+                        <li><strong>Output format and protocol</strong>: WindSonic (continuous ASCII, format and baud set in the sensor), Boltek EFM-100 (serial ASCII, commonly 9600 baud), MaxiMet GMX300 (ASCII with a selectable message format).</li>
+                        <li><strong>Streaming or polled</strong> output.</li>
+                        <li><strong>Units and scaling</strong>, such as m/s versus knots.</li>
+                    </ul>
+                    <h3>Entering them here</h3>
+                    <ul>
+                        <li><strong>Host / IP</strong>: the NPort IP address.</li>
+                        <li><strong>TCP port</strong>: the NPort TCP port, for example 4001.</li>
+                        <li><strong>Protocol</strong>: a label such as TCP or Raw ASCII.</li>
+                    </ul>
+                    <p>To test, run <code>Test-NetConnection &lt;NPort IP&gt; -Port 4001</code> from the collector computer. The built-in live data collector reads these endpoints automatically for locations whose data source is <strong>Live</strong>. Choose a protocol of WindSonic, NMEA MWV, EFM-100 or CSV; extra options are in <code>collector_config.json</code>.</p>
+                </details>
+                <div id="sensorNetworkRows" class="sensor-network-list"></div>
+            </fieldset>
+
+            <div class="station-capabilities">
+                <span class="sensor-kicker">AVAILABLE MEASUREMENTS</span>
+                <div id="stationCapabilities" class="sensor-health-list"></div>
+            </div>
+        </section>
+
+        <section id="collector-section" class="widget collector-config-widget">
+            <h2>Live Data Collector <button type="button" class="info-button" data-help="collector" aria-label="Help: Live Data Collector" title="Help">i</button></h2>
+            <div class="button-row">
+                <button type="button" id="saveCollectorConfig">Save collector settings</button>
+                <button type="button" id="reloadCollectorConfig" class="secondary">Reload</button>
+                <span id="collectorConfigMessage" class="status-message" role="status" aria-live="polite"></span>
+            </div>
+            <p>These options control the built-in collector that reads the sensor endpoints above. Changes apply within a few seconds; no restart is needed.</p>
+
+            <div class="station-config-grid">
+                <div class="setting-row">
+                    <label for="collectorApiBaseUrl">Dashboard address (blank = automatic)</label>
+                    <input id="collectorApiBaseUrl" type="text" placeholder="Leave blank for the local dashboard" autocomplete="off">
+                </div>
+                <label class="station-enabled-toggle" for="collectorVerifyTls">
+                    <input id="collectorVerifyTls" type="checkbox">
+                    <span>Verify dashboard HTTPS certificate</span>
+                </label>
+                <p>Installed deployments require verified HTTPS. Leave the dashboard address blank; certificate trust and the local HTTPS address are configured during installation.</p>
+                <div class="setting-row">
+                    <label for="collectorPostInterval">Post interval (seconds)</label>
+                    <input id="collectorPostInterval" data-collector-number="postIntervalSeconds" type="number" min="0.5" max="60" step="0.5">
+                </div>
+                <div class="setting-row">
+                    <label for="collectorStaleAfter">Treat value as lost after (seconds)</label>
+                    <input id="collectorStaleAfter" data-collector-number="staleAfterSeconds" type="number" min="2" max="300" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="collectorConnectTimeout">Connect timeout (seconds)</label>
+                    <input id="collectorConnectTimeout" data-collector-number="connectTimeoutSeconds" type="number" min="1" max="60" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="collectorReadTimeout">Reconnect if no data for (seconds)</label>
+                    <input id="collectorReadTimeout" data-collector-number="readTimeoutSeconds" type="number" min="5" max="600" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="collectorReconnectDelay">Reconnect delay (seconds)</label>
+                    <input id="collectorReconnectDelay" data-collector-number="reconnectDelaySeconds" type="number" min="1" max="300" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="collectorConfigReload">Settings re-read interval (seconds)</label>
+                    <input id="collectorConfigReload" data-collector-number="configReloadSeconds" type="number" min="2" max="300" step="1">
+                </div>
+            </div>
+
+            <fieldset class="sensor-network-settings">
+                <legend>Per-endpoint options <button type="button" class="info-button" data-help="endpointOptions" aria-label="Help: Per-endpoint options" title="Help">i</button></legend>
+                <p>One entry per Host / IP and Port used by a live location. Leave a field blank to use the automatic default.</p>
+                <div id="collectorEndpointList" class="sensor-network-list"></div>
+            </fieldset>
+        </section>
+
+        <section id="maintenance-section" class="widget maintenance-widget">
+            <h2>Data Retention and Backups <button type="button" class="info-button" data-help="maintenance" aria-label="Help: Data Retention and Backups" title="Help">i</button></h2>
+            <p>Readings are saved every few seconds. Recent readings stay at full detail; older readings are combined into one-minute averages so the database stays small. Wind peaks older than the full-detail period are averaged, so old gust values are smoothed.</p>
+            <div class="button-row">
+                <button type="button" id="saveMaintenance">Save settings</button>
+                <button type="button" id="runThinning" class="secondary">Apply retention now</button>
+                <span id="maintenanceMessage" class="status-message" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="station-config-grid">
+                <div class="setting-row">
+                    <label for="maintRetentionDays">Keep full detail for (days)</label>
+                    <input id="maintRetentionDays" data-maint-number="retentionDays" type="number" min="7" max="3650" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="maintRunHour">Nightly job runs after (hour, 0-23)</label>
+                    <input id="maintRunHour" data-maint-number="runHour" type="number" min="0" max="23" step="1">
+                </div>
+                <label class="station-enabled-toggle" for="maintAutoMaintenance">
+                    <input id="maintAutoMaintenance" type="checkbox">
+                    <span>Thin old readings automatically each night</span>
+                </label>
+                <label class="station-enabled-toggle" for="maintAutoBackup">
+                    <input id="maintAutoBackup" type="checkbox">
+                    <span>Back up data and settings automatically each night</span>
+                </label>
+                <div class="setting-row">
+                    <label for="maintDataKeep">Data backups to keep</label>
+                    <input id="maintDataKeep" data-maint-number="dataBackupsToKeep" type="number" min="1" max="100" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="maintSettingsKeep">Settings backups to keep</label>
+                    <input id="maintSettingsKeep" data-maint-number="settingsBackupsToKeep" type="number" min="1" max="500" step="1">
+                </div>
+                <div class="setting-row">
+                    <label for="maintBackupFolder">Backup folder (blank = backups folder beside the app)</label>
+                    <input id="maintBackupFolder" type="text" placeholder="D:\WeatherBackups" autocomplete="off">
+                </div>
+            </div>
+
+            <h3>Storage <button type="button" class="info-button" data-help="storage" aria-label="Help: Storage" title="Help">i</button></h3>
+            <p id="maintStorageSummary">Loading...</p>
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Location</th>
+                            <th scope="col">Readings</th>
+                            <th scope="col">Oldest reading</th>
+                            <th scope="col">Approx. size</th>
+                        </tr>
+                    </thead>
+                    <tbody id="maintStorageRows"></tbody>
+                </table>
+            </div>
+            <p id="maintLastRun"></p>
+
+            <h3>Backups <button type="button" class="info-button" data-help="backups" aria-label="Help: Backups" title="Help">i</button></h3>
+            <p id="maintBackupFolderInfo"></p>
+            <div class="button-row">
+                <button type="button" id="backupDataNow">Back up data now</button>
+                <button type="button" id="backupSettingsNow">Back up settings now</button>
+            </div>
+            <p>Settings backups include locations, sensor endpoints, collector options and these retention options. They do not include user accounts, and alert thresholds are stored in each browser.</p>
+
+            <div class="setting-row">
+                <label for="maintSettingsBackupSelect">Restore settings from backup</label>
+                <select id="maintSettingsBackupSelect"></select>
+            </div>
+            <div class="button-row">
+                <button type="button" id="restoreSettingsButton" class="secondary" disabled>Restore selected settings</button>
+            </div>
+
+            <h4>Data backups</h4>
+            <p>Data backups are compressed copies of the saved readings. To use one, stop the dashboard, unzip it and replace <code>history_live.sqlite3</code>.</p>
+            <ul id="maintDataBackupList" class="maint-backup-list"></ul>
+        </section>
+
+        <section id="server-section" class="widget">
+            <h2>Server Control</h2>
+            <p>Stop the dashboard or restart its web server and live data collector. The diagnostic simulator will continue running during a restart.</p>
+            <p><strong>Stopping the server disconnects all users.</strong> To start it again, use the Weather Operations Dashboard shortcut or run the launcher on the server computer.</p>
+            <div class="button-row">
+                <button type="button" id="restartServerButton" class="secondary">Restart server</button>
+                <button type="button" id="stopServerButton" class="danger-button">Stop server</button>
+                <span id="serverActionMessage" class="status-message" role="status" aria-live="polite"></span>
+            </div>
+        </section>
+
+    </main>
+
+    <dialog id="helpDialog" aria-labelledby="helpTitle">
+        <h2 id="helpTitle"></h2>
+        <div id="helpBody"></div>
+        <div class="button-row">
+            <button type="button" id="helpClose">Close</button>
+        </div>
+    </dialog>
+
+    <dialog id="restoreSettingsDialog" aria-labelledby="restoreSettingsTitle">
+        <form method="dialog" id="restoreSettingsForm">
+            <h2 id="restoreSettingsTitle">Restore settings?</h2>
+            <p id="restoreSettingsSummary"></p>
+            <p>Locations, sensor endpoints, collector options and retention options will be replaced with the backed-up versions. Saved readings are not changed. A backup of your current settings is made first so this can be undone.</p>
+            <div class="button-row">
+                <button type="button" id="restoreSettingsCancel" class="secondary">Cancel</button>
+                <button type="submit" id="restoreSettingsConfirm">Restore settings</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="deleteStationDialog" aria-labelledby="deleteStationTitle">
+        <form method="dialog" id="deleteStationForm">
+            <h2 id="deleteStationTitle">Delete location?</h2>
+            <p id="deleteStationSummary"></p>
+            <p><strong>This permanently deletes the location and all its saved readings and events. It cannot be undone.</strong></p>
+            <p>
+                <a id="deleteStationDownload" class="button-link" href="#" download>Download location data (CSV)</a>
+            </p>
+            <div class="setting-row">
+                <label for="deleteStationConfirmInput" id="deleteStationConfirmLabel"></label>
+                <input id="deleteStationConfirmInput" type="text" autocomplete="off">
+            </div>
+            <div class="button-row">
+                <button type="button" id="deleteStationCancel" class="secondary">Cancel</button>
+                <button type="submit" id="deleteStationConfirm" class="danger-button" disabled>Delete permanently</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script>
+        (function () {
+            const message = document.getElementById("serverActionMessage");
+            const buttons = [
+                document.getElementById("restartServerButton"),
+                document.getElementById("stopServerButton")
+            ];
+
+            async function requestServerAction(action) {
+                const label = action === "stop" ? "stop the server" : "restart the server";
+                if (!window.confirm(`Are you sure you want to ${label}?`)) return;
+                buttons.forEach(button => button.disabled = true);
+                message.textContent = action === "stop" ? "Stopping the server..." : "Restarting the server...";
+                try {
+                    const authResponse = await fetch("/api/auth/me", {cache: "no-store"});
+                    const auth = await authResponse.json();
+                    if (!authResponse.ok) throw new Error(auth.error || `Request failed: ${authResponse.status}`);
+                    const response = await fetch("/api/admin/server-action", {
+                        method: "POST",
+                        cache: "no-store",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": auth.csrfToken
+                        },
+                        body: JSON.stringify({action})
+                    });
+                    const payload = await response.json();
+                    if (!response.ok) throw new Error(payload.error || `Request failed: ${response.status}`);
+                    if (action === "stop") {
+                        message.textContent = "Shutdown requested. Start the server again from the server computer.";
+                        return;
+                    }
+
+                    message.textContent = "Restart requested. Waiting for the server to reconnect...";
+                    await new Promise(resolve => setTimeout(resolve, 4000));
+                    const deadline = Date.now() + 60000;
+                    while (Date.now() < deadline) {
+                        try {
+                            const probe = await fetch("/api/auth/status", {cache: "no-store"});
+                            if (!probe.ok) throw new Error(`Request failed: ${probe.status}`);
+                            window.location.reload();
+                            return;
+                        } catch {
+                            await new Promise(resolve => setTimeout(resolve, 500));
+                        }
+                    }
+                    throw new Error("The server did not come back online within one minute.");
+                } catch (error) {
+                    message.textContent = error.message || "Could not complete the server action.";
+                    console.error("Server action failed", error);
+                    buttons.forEach(button => button.disabled = false);
+                }
+            }
+
+            document.getElementById("restartServerButton").addEventListener(
+                "click", () => requestServerAction("restart")
+            );
+            document.getElementById("stopServerButton").addEventListener(
+                "click", () => requestServerAction("stop")
+            );
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const tabs = Array.from(document.querySelectorAll(".settings-jump a"));
+            function show(id) {
+                const known = tabs.some(tab => tab.hash === "#" + id);
+                const active = known ? id : tabs[0].hash.slice(1);
+                tabs.forEach(tab => {
+                    const on = tab.hash === "#" + active;
+                    tab.classList.toggle("active", on);
+                    tab.setAttribute("aria-selected", on ? "true" : "false");
+                    tab.tabIndex = on ? 0 : -1;
+                    const panel = document.getElementById(tab.hash.slice(1));
+                    if (panel) panel.hidden = !on;
+                    if (on && window.matchMedia("(max-width: 768px)").matches) {
+                        tab.scrollIntoView({block: "nearest", inline: "nearest"});
+                    }
+                });
+            }
+            tabs.forEach(tab => tab.addEventListener("click", event => {
+                event.preventDefault();
+                history.replaceState(null, "", tab.hash);
+                show(tab.hash.slice(1));
+            }));
+            document.querySelector(".settings-jump").addEventListener("keydown", event => {
+                const index = tabs.indexOf(document.activeElement);
+                if (index < 0 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+                event.preventDefault();
+                const next = tabs[(index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+                next.click();
+                next.focus();
+            });
+            window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+            show(location.hash.slice(1));
+        })();
+    </script>
+
+    <script>
+        const DEVICE_SENSOR_MAP = {
+            "WindSonic": ["windSpeed", "windDirection"],
+            "Boltek EFM-100": ["electricField"],
+            "MaxiMet GMX300": ["temperature", "humidity", "pressure"]
+        };
+        const SENSOR_LABELS = {
+            windSpeed: "Wind Speed",
+            windDirection: "Wind Direction",
+            electricField: "Electric Field",
+            temperature: "Temperature",
+            humidity: "Humidity",
+            pressure: "Pressure"
+        };
+        const SENSOR_PROTOCOLS = {
+            windSpeed: [["WindSonic", "WindSonic (Gill ASCII)"], ["NMEA MWV", "NMEA 0183 MWV"], ["CSV", "CSV / delimited text"]],
+            windDirection: [["WindSonic", "WindSonic (Gill ASCII)"], ["NMEA MWV", "NMEA 0183 MWV"], ["CSV", "CSV / delimited text"]],
+            electricField: [["EFM-100", "Boltek EFM-100"], ["CSV", "CSV / delimited text"]],
+            default: [["CSV", "CSV / delimited text"]]
+        };
+        const stationConfigSelect = document.getElementById("stationConfigSelect");
+        const stationConfigName = document.getElementById("stationConfigName");
+        const stationDataSource = document.getElementById("stationDataSource");
+        const stationConfigEnabled = document.getElementById("stationConfigEnabled");
+        const stationConfigMessage = document.getElementById("stationConfigMessage");
+        const stationCapabilities = document.getElementById("stationCapabilities");
+        const sensorNetworkRows = document.getElementById("sensorNetworkRows");
+        let stationConfigurations = [];
+
+        function selectedStationConfig() {
+            return stationConfigurations.find(
+                station => station.stationId === stationConfigSelect.value
+            );
+        }
+
+        function protocolSelect(sensor, current) {
+            const select = document.createElement("select");
+            const choices = [["", "Not set"], ...(SENSOR_PROTOCOLS[sensor] || SENSOR_PROTOCOLS.default)];
+            if (current && !choices.some(([value]) => value === current)) {
+                choices.push([current, `${current} (custom)`]);
+            }
+            choices.forEach(([value, text]) => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = text;
+                select.appendChild(option);
+            });
+            select.value = current;
+            return select;
+        }
+
+        function renderStationConfig() {
+            const station = selectedStationConfig();
+            const hasStation = Boolean(station);
+            document.querySelectorAll(
+                ".station-config-widget input, .station-config-widget select:not(#stationConfigSelect)"
+            ).forEach(control => { control.disabled = !hasStation; });
+            document.getElementById("saveStationConfig").disabled = !hasStation;
+            document.getElementById("deleteStationConfig").disabled = !hasStation;
+            if (!station) {
+                stationConfigName.value = "";
+                stationConfigEnabled.checked = false;
+                document.querySelectorAll("[data-device-option]").forEach(input => { input.checked = false; });
+                stationCapabilities.textContent = "No locations configured. Click Add location to create one.";
+                sensorNetworkRows.replaceChildren();
+                return;
+            }
+
+            stationConfigName.value = station.name;
+            stationDataSource.value = station.dataSource || "live";
+            stationConfigEnabled.checked = station.enabled;
+            document.querySelectorAll("[data-device-option]").forEach(input => {
+                input.checked = station.devices.includes(input.value);
+            });
+
+            stationCapabilities.replaceChildren();
+            station.sensors.forEach(sensor => {
+                const chip = document.createElement("span");
+                chip.className = "sensor-health-item sensor-ok";
+                chip.textContent = SENSOR_LABELS[sensor] || sensor;
+                stationCapabilities.appendChild(chip);
+            });
+            if (!station.sensors.length) {
+                stationCapabilities.textContent = "No measurements enabled";
+            }
+
+            sensorNetworkRows.replaceChildren();
+            const endpoints = station.network?.sensors || {};
+            const sensorGroups = [
+                {label: "Wind (speed and direction)", members: ["windSpeed", "windDirection"]},
+                {label: "Temperature, humidity and pressure", members: ["temperature", "humidity", "pressure"]}
+            ];
+            const groups = [];
+            station.sensors.forEach(sensor => {
+                const definition = sensorGroups.find(item => item.members.includes(sensor));
+                if (!definition) {
+                    groups.push({label: SENSOR_LABELS[sensor] || sensor, sensors: [sensor]});
+                } else if (!groups.some(group => group.definition === definition)) {
+                    groups.push({
+                        definition,
+                        label: definition.label,
+                        sensors: definition.members.filter(name => station.sensors.includes(name))
+                    });
+                }
+            });
+            groups.forEach(group => {
+                const sensor = group.sensors[0];
+                const endpoint = group.sensors.map(name => endpoints[name]).find(item => item && (item.address || item.port)) || endpoints[sensor] || {};
+                const row = document.createElement("div");
+                row.className = "sensor-network-row";
+                row.dataset.networkSensor = group.sensors.join(",");
+
+                const heading = document.createElement("div");
+                heading.className = "sensor-network-endpoint-heading";
+                const headingTitle = document.createElement("strong");
+                headingTitle.textContent = group.sensors.length > 1
+                    ? group.label
+                    : (SENSOR_LABELS[sensor] || sensor);
+                const headingNote = document.createElement("span");
+                headingNote.className = "sensor-network-heading-note";
+                headingNote.textContent = "Sensor connection";
+                heading.append(headingTitle, headingNote);
+                row.appendChild(heading);
+
+                for (const [field, label] of [
+                    ["address", "Host / IP"],
+                    ["port", "TCP port"],
+                    ["protocol", "Protocol"]
+                ]) {
+                    const control = document.createElement("div");
+                    control.className = "setting-row";
+                    const fieldLabel = document.createElement("label");
+                    fieldLabel.textContent = label;
+                    fieldLabel.htmlFor = `network-${sensor}-${field}`;
+                    const input = field === "protocol"
+                        ? protocolSelect(sensor, endpoint.protocol ?? "")
+                        : document.createElement("input");
+                    input.id = fieldLabel.htmlFor;
+                    input.dataset.networkField = field;
+                    if (field !== "protocol") {
+                        input.value = endpoint[field] ?? "";
+                        input.autocomplete = "off";
+                    }
+                    if (field === "port") {
+                        input.type = "number";
+                        input.min = "1";
+                        input.max = "65535";
+                        input.step = "1";
+                        input.inputMode = "numeric";
+                    } else if (field !== "protocol") {
+                        input.type = "text";
+                    }
+                    control.append(fieldLabel, input);
+                    row.appendChild(control);
+                }
+                sensorNetworkRows.appendChild(row);
+            });
+        }
+
+        async function loadStationConfigurations() {
+            try {
+                const response = await fetch("/api/station-config", {cache: "no-store"});
+                if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+                const payload = await response.json();
+                stationConfigurations = payload.stations || [];
+                stationConfigSelect.replaceChildren();
+                stationConfigurations.forEach(station => {
+                    const option = document.createElement("option");
+                    option.value = station.stationId;
+                    option.textContent = `${station.name} (${station.stationId})`;
+                    stationConfigSelect.appendChild(option);
+                });
+                renderStationConfig();
+            } catch (error) {
+                stationConfigMessage.textContent = "Location configuration unavailable.";
+                console.error("Station configuration load failed", error);
+            }
+        }
+
+        stationConfigSelect.addEventListener("change", renderStationConfig);
+        document.querySelectorAll("[data-device-option]").forEach(input => {
+            input.addEventListener("change", () => {
+                const station = selectedStationConfig();
+                if (!station) return;
+                station.devices = [...document.querySelectorAll("[data-device-option]:checked")]
+                    .map(device => device.value);
+                station.sensors = [...new Set(station.devices.flatMap(device => DEVICE_SENSOR_MAP[device] || []))];
+                renderStationConfig();
+                if (collectorSettings) renderCollectorEndpoints(stationConfigurations);
+            });
+        });
+
+        document.getElementById("addStationConfig").addEventListener("click", () => {
+            const numericIds = stationConfigurations
+                .map(station => station.stationId)
+                .filter(id => /^\d+$/.test(id))
+                .map(Number);
+            const stationId = String(Math.max(0, ...numericIds) + 1);
+            stationConfigurations.push({
+                stationId,
+                name: `Location ${stationId}`,
+                enabled: true,
+                dataSource: "live",
+                devices: [],
+                sensors: [],
+                network: {sensors: {}}
+            });
+            const option = document.createElement("option");
+            option.value = stationId;
+            option.textContent = `Location ${stationId} (${stationId})`;
+            stationConfigSelect.appendChild(option);
+            stationConfigSelect.value = stationId;
+            renderStationConfig();
+            stationConfigMessage.textContent = "New location added. Set its name and equipment, then click Save location.";
+        });
+
+        const deleteDialog = document.getElementById("deleteStationDialog");
+        const deleteConfirmInput = document.getElementById("deleteStationConfirmInput");
+        const deleteConfirmButton = document.getElementById("deleteStationConfirm");
+        let stationPendingDelete = null;
+
+        document.getElementById("deleteStationConfig").addEventListener("click", () => {
+            const station = selectedStationConfig();
+            if (!station) return;
+            stationPendingDelete = station;
+            document.getElementById("deleteStationSummary").textContent =
+                `You are about to delete "${station.name}" (ID ${station.stationId}).`;
+            document.getElementById("deleteStationConfirmLabel").textContent =
+                `Type ${station.stationId} to confirm`;
+            document.getElementById("deleteStationDownload").href =
+                `/api/station-config/export?stationId=${encodeURIComponent(station.stationId)}`;
+            deleteConfirmInput.value = "";
+            deleteConfirmButton.disabled = true;
+            deleteDialog.showModal();
+            deleteConfirmInput.focus();
+        });
+
+        deleteConfirmInput.addEventListener("input", () => {
+            deleteConfirmButton.disabled =
+                !stationPendingDelete || deleteConfirmInput.value.trim() !== stationPendingDelete.stationId;
+        });
+
+        document.getElementById("deleteStationCancel").addEventListener("click", () => {
+            stationPendingDelete = null;
+            deleteDialog.close();
+        });
+
+        document.getElementById("deleteStationForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const station = stationPendingDelete;
+            if (!station || deleteConfirmInput.value.trim() !== station.stationId) return;
+            deleteDialog.close();
+            stationPendingDelete = null;
+            WeatherNotification.clear();
+
+            try {
+                const auth = await fetch("/api/auth/me", {cache: "no-store"}).then(r => r.json());
+                const response = await fetch("/api/station-config", {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": auth.csrfToken
+                    },
+                    body: JSON.stringify({
+                        stations: stationConfigurations.filter(item => item.stationId !== station.stationId)
+                    })
+                });
+                const payload = await response.json();
+                if (!response.ok) throw new Error(payload.error || `Request failed: ${response.status}`);
+                stationConfigurations = payload.stations;
+                stationConfigSelect.replaceChildren();
+                stationConfigurations.forEach(item => {
+                    const option = document.createElement("option");
+                    option.value = item.stationId;
+                    option.textContent = `${item.name} (${item.stationId})`;
+                    stationConfigSelect.appendChild(option);
+                });
+                renderStationConfig();
+                WeatherNotification.show("Location deleted.", stationConfigMessage);
+            } catch (error) {
+                stationConfigMessage.textContent = error.message || "Could not delete location.";
+                console.error("Station delete failed", error);
+            }
+        });
+
+        document.getElementById("saveStationConfig").addEventListener("click", async () => {
+            const station = selectedStationConfig();
+            if (!station) return;
+            WeatherNotification.clear();
+            const previousDataSource = station.dataSource || "live";
+            station.name = stationConfigName.value.trim();
+            station.dataSource = stationDataSource.value;
+            station.enabled = stationConfigEnabled.checked;
+            station.devices = [...document.querySelectorAll("[data-device-option]:checked")]
+                .map(device => device.value);
+            const networkSensors = {...(station.network?.sensors || {})};
+            sensorNetworkRows.querySelectorAll("[data-network-sensor]").forEach(row => {
+                row.dataset.networkSensor.split(",").forEach(sensor => {
+                    const endpoint = {...(networkSensors[sensor] || {})};
+                    row.querySelectorAll("[data-network-field]").forEach(input => {
+                        endpoint[input.dataset.networkField] = input.value.trim();
+                    });
+                    networkSensors[sensor] = endpoint;
+                });
+            });
+            station.network = {
+                ...station.network,
+                sensors: networkSensors
+            };
+
+            try {
+                const response = await fetch("/api/station-config", {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": await fetch("/api/auth/me", {cache: "no-store"})
+                            .then(authResponse => authResponse.json())
+                            .then(auth => auth.csrfToken)
+                    },
+                    body: JSON.stringify({stations: stationConfigurations})
+                });
+                const payload = await response.json();
+                if (!response.ok) throw new Error(payload.error || `Request failed: ${response.status}`);
+                stationConfigurations = payload.stations;
+                const selectedOption = stationConfigSelect.selectedOptions[0];
+                if (selectedOption) {
+                    selectedOption.textContent = `${station.name} (${station.stationId})`;
+                }
+                renderStationConfig();
+                WeatherNotification.show(previousDataSource !== station.dataSource
+                    ? "Saved. The running launcher will apply this source change within a few seconds."
+                    : "Location configuration saved.", stationConfigMessage);
+                stationConfigMessage.classList.remove("status-reset");
+            } catch (error) {
+                stationConfigMessage.textContent = error.message || "Could not save location configuration.";
+                console.error("Station configuration save failed", error);
+            }
+        });
+
+        const collectorMessage = document.getElementById("collectorConfigMessage");
+        const collectorEndpointList = document.getElementById("collectorEndpointList");
+        const COLLECTOR_SENSORS = ["windDirection", "windSpeed", "electricField", "temperature", "humidity", "pressure"];
+        let collectorSettings = null;
+
+        function collectorEndpointKeys(stations) {
+            return Object.keys(collectorEndpointInfo(stations)).sort();
+        }
+
+        function collectorEndpointInfo(stations) {
+            const info = {};
+            stations.filter(station => station.enabled && station.dataSource === "live").forEach(station => {
+                (station.sensors || []).forEach(sensor => {
+                    const endpoint = station.network?.sensors?.[sensor];
+                    if (!endpoint?.port) return;
+                    const key = `${endpoint.address || ""}:${endpoint.port}`;
+                    info[key] ||= {protocols: [], sensors: new Set(), equipment: new Set()};
+                    info[key].protocols.push(String(endpoint.protocol || ""));
+                    info[key].sensors.add(sensor);
+                    (station.devices || [])
+                        .filter(device => (DEVICE_SENSOR_MAP[device] || []).includes(sensor))
+                        .forEach(device => info[key].equipment.add(device));
+                });
+            });
+            return info;
+        }
+
+        // Mirrors choose_parser() in live_collector.py: the equipment decides, the protocol label only picks between its formats.
+        function detectCollectorParser(info) {
+            const label = (info?.protocols || []).join(" ").toLowerCase().replace(/[^a-z0-9 ]/g, "");
+            let fromLabel = null;
+            if (/nmea|mwv/.test(label)) fromLabel = "nmea";
+            else if (/windsonic|gill/.test(label)) fromLabel = "windsonic";
+            else if (/efm|boltek/.test(label)) fromLabel = "efm100";
+            else if (/csv|maximet|gmx/.test(label)) fromLabel = "csv";
+            const sensors = [...(info?.sensors || [])];
+            let allowed = null;
+            if (sensors.length && sensors.every(s => s === "windSpeed" || s === "windDirection")) allowed = ["windsonic", "nmea"];
+            else if (sensors.length === 1 && sensors[0] === "electricField") allowed = ["efm100"];
+            else if (sensors.length && sensors.every(s => ["temperature", "humidity", "pressure"].includes(s))) allowed = ["csv"];
+            if (allowed) return allowed.includes(fromLabel) ? fromLabel : allowed[0];
+            return fromLabel || "csv";
+        }
+
+        // The WindSonic can output Gill ASCII polar or NMEA MWV.
+        const PARSERS_BY_DEVICE = {
+            "WindSonic": ["windsonic", "nmea"],
+            "Boltek EFM-100": ["efm100"],
+            "MaxiMet GMX300": ["csv"]
+        };
+
+        const COLLECTOR_OPTIONS_BY_PARSER = {
+            windsonic: ["pollIntervalSeconds", "pollCommand", "scale"],
+            nmea: ["pollIntervalSeconds", "pollCommand", "scale"],
+            efm100: ["efmScale"],
+            csv: ["windSpeedUnit", "csvDelimiter", "csvFields", "scale", "encoding"]
+        };
+
+        // Gill, NMEA 0183 and Boltek output is 7-bit ASCII; MaxiMet CSV can include the degree symbol.
+        const ENCODING_CHOICES = {
+            windsonic: [["", "ASCII (standard)"], ["utf-8", "UTF-8"], ["latin-1", "Latin-1 (ISO 8859-1)"]],
+            nmea: [["", "ASCII (standard)"], ["utf-8", "UTF-8"], ["latin-1", "Latin-1 (ISO 8859-1)"]],
+            efm100: [["", "ASCII (standard)"], ["utf-8", "UTF-8"], ["latin-1", "Latin-1 (ISO 8859-1)"]],
+            csv: [["", "ASCII (standard)"], ["latin-1", "Latin-1 (ISO 8859-1)"], ["cp1252", "Windows-1252"], ["utf-8", "UTF-8"]]
+        };
+
+        function fillEncodingOptions(select, type) {
+            const current = select.options.length ? select.value : select.dataset.savedEncoding || "";
+            const choices = [...ENCODING_CHOICES[type]];
+            if (current && !choices.some(([value]) => value === current)) choices.push([current, `${current} (custom)`]);
+            select.replaceChildren(...choices.map(([value, text]) => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = text;
+                return option;
+            }));
+            select.value = current;
+        }
+
+        function applyCollectorParserVisibility(row, detected, sensors) {
+            const forced = row.querySelector('[data-collector-option="parser"]').value;
+            const type = forced || detected;
+            const visible = COLLECTOR_OPTIONS_BY_PARSER[type].filter(
+                key => key !== "windSpeedUnit" || type !== "csv" || sensors.has("windSpeed")
+            );
+            row.querySelectorAll("[data-collector-option]").forEach(control => {
+                const key = control.dataset.collectorOption;
+                if (key === "mode" || key === "parser") return;
+                control.closest(".setting-row").hidden = !visible.includes(key);
+            });
+        }
+
+        function collectorField(row, key, labelText, control) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "setting-row";
+            const label = document.createElement("label");
+            label.textContent = labelText;
+            control.dataset.collectorOption = key;
+            control.id = `collector-${row.dataset.endpointKey}-${key}`;
+            label.htmlFor = control.id;
+            wrapper.append(label, control);
+            return wrapper;
+        }
+
+        function collectorSelect(values) {
+            const select = document.createElement("select");
+            [["", "Automatic"], ...values.map(value => [value, value])].forEach(([value, text]) => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = text;
+                select.appendChild(option);
+            });
+            return select;
+        }
+
+        function collectorText(placeholder) {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.autocomplete = "off";
+            input.placeholder = placeholder || "";
+            return input;
+        }
+
+        function renderCollectorEndpoints(stations) {
+            collectorEndpointList.replaceChildren();
+            const keys = collectorEndpointKeys(stations);
+            if (!keys.length) {
+                collectorEndpointList.textContent = "No active live endpoints. Set a location to Live and add a Host / IP and Port above first.";
+                return;
+            }
+            const endpointInfo = collectorEndpointInfo(stations);
+            keys.forEach(key => {
+                const options = collectorSettings.endpoints[key] || {};
+                const row = document.createElement("div");
+                row.className = "sensor-network-row";
+                row.dataset.endpointKey = key;
+                const heading = document.createElement("div");
+                heading.className = "sensor-network-endpoint-heading";
+                const headingTitle = document.createElement("strong");
+                const endpointAddress = document.createElement("span");
+                endpointAddress.className = "sensor-network-endpoint-address";
+                endpointAddress.textContent = key.startsWith(":") ? `(no host) ${key}` : key;
+                heading.append(headingTitle, endpointAddress);
+                row.appendChild(heading);
+
+                const mode = collectorSelect(["client", "server"]);
+                mode.value = options.mode || "";
+                const allowedParsers = [...new Set([...(endpointInfo[key]?.equipment || [])]
+                    .flatMap(device => PARSERS_BY_DEVICE[device] || []))];
+                if (options.parser && allowedParsers.length && !allowedParsers.includes(options.parser)) allowedParsers.push(options.parser);
+                const parser = collectorSelect(allowedParsers.length ? allowedParsers : ["windsonic", "nmea", "efm100", "csv"]);
+                parser.value = options.parser || "";
+                const unit = collectorSelect(["knots", "m/s", "km/h", "mph", "ft/min"]);
+                unit.value = options.windSpeedUnit || "";
+                const delimiter = collectorText(",");
+                delimiter.maxLength = 3;
+                delimiter.value = options.csvDelimiter || "";
+                const endpointSensors = [...(endpointInfo[key]?.sensors || [])];
+                const fields = collectorText(endpointSensors.length ? endpointSensors.join(", ") : "temperature, humidity, pressure");
+                fields.value = (options.csvFields || []).map(field => field || "").join(", ");
+                const scale = collectorText(endpointSensors.length ? endpointSensors.map(s => `${s}=1`).join(", ") : "sensor=1");
+                scale.value = Object.entries(options.scale || {}).map(([sensor, factor]) => `${sensor}=${factor}`).join(", ");
+                const encoding = document.createElement("select");
+                encoding.dataset.savedEncoding = options.encoding || "";
+                const pollInterval = collectorText("blank = continuous stream");
+                pollInterval.inputMode = "decimal";
+                pollInterval.value = options.pollIntervalSeconds ?? "";
+                const pollCommand = collectorText("?Q");
+                pollCommand.maxLength = 32;
+                pollCommand.value = options.pollCommand || "";
+
+                const efmScale = collectorText("1 (readings are already in kV/m)");
+                efmScale.inputMode = "decimal";
+                efmScale.value = options.scale?.electricField ?? "";
+
+                row.append(
+                    collectorField(row, "mode", "Connection mode", mode),
+                    collectorField(row, "parser", "Parser", parser),
+                    collectorField(row, "efmScale", "Field scale factor (-1 inverts polarity, 0.001 if the unit reports V/m)", efmScale),
+                    collectorField(row, "pollIntervalSeconds", "Poll every (seconds, blank = continuous stream)", pollInterval),
+                    collectorField(row, "pollCommand", "Poll command (default ?Q)", pollCommand),
+                    collectorField(row, "windSpeedUnit", "Wind speed unit (when not in the data)", unit),
+                    collectorField(row, "csvDelimiter", "CSV delimiter", delimiter),
+                    collectorField(row, "csvFields", "CSV columns in order (blank = skip)", fields),
+                    collectorField(row, "scale", "Scale factors (sensor=factor)", scale),
+                    collectorField(row, "encoding", "Text encoding", encoding)
+                );
+                const detected = detectCollectorParser(endpointInfo[key]);
+                const typeNames = {windsonic: "WindSonic", nmea: "NMEA wind sensor", efm100: "Boltek EFM-100", csv: "CSV sensor"};
+                const equipment = [...(endpointInfo[key]?.equipment || [])].join(" / ");
+                const refresh = () => {
+                    applyCollectorParserVisibility(row, detected, endpointInfo[key]?.sensors || new Set());
+                    fillEncodingOptions(encoding, parser.value || detected);
+                    headingTitle.textContent = equipment || typeNames[parser.value || detected];
+                };
+                parser.addEventListener("change", refresh);
+                refresh();
+                collectorEndpointList.appendChild(row);
+            });
+        }
+
+        function renderCollectorConfig(stations) {
+            document.getElementById("collectorApiBaseUrl").value = collectorSettings.apiBaseUrl || "";
+            document.getElementById("collectorVerifyTls").checked = Boolean(collectorSettings.verifyTls);
+            document.querySelectorAll("[data-collector-number]").forEach(input => {
+                input.value = collectorSettings[input.dataset.collectorNumber];
+            });
+            renderCollectorEndpoints(stations);
+        }
+
+        async function loadCollectorConfig() {
+            try {
+                const [collectorResponse, stationResponse] = await Promise.all([
+                    fetch("/api/collector-config", {cache: "no-store"}),
+                    fetch("/api/station-config", {cache: "no-store"})
+                ]);
+                if (!collectorResponse.ok || !stationResponse.ok) throw new Error("Request failed");
+                collectorSettings = (await collectorResponse.json()).settings;
+                renderCollectorConfig((await stationResponse.json()).stations || []);
+            } catch (error) {
+                collectorMessage.textContent = "Collector configuration unavailable.";
+                console.error("Collector configuration load failed", error);
+            }
+        }
+
+        function readCollectorForm() {
+            const settings = {
+                apiBaseUrl: document.getElementById("collectorApiBaseUrl").value.trim(),
+                verifyTls: document.getElementById("collectorVerifyTls").checked,
+                endpoints: {}
+            };
+            const shownKeys = new Set([...collectorEndpointList.querySelectorAll("[data-endpoint-key]")].map(row => row.dataset.endpointKey));
+            // Keep saved options for endpoints that are not currently active.
+            Object.entries(collectorSettings.endpoints || {}).forEach(([key, options]) => {
+                if (!shownKeys.has(key)) settings.endpoints[key] = options;
+            });
+            document.querySelectorAll("[data-collector-number]").forEach(input => {
+                settings[input.dataset.collectorNumber] = input.value === "" ? null : Number(input.value);
+            });
+
+            collectorEndpointList.querySelectorAll("[data-endpoint-key]").forEach(row => {
+                const value = key => {
+                    const control = row.querySelector(`[data-collector-option="${key}"]`);
+                    return control.closest(".setting-row").hidden ? "" : control.value.trim();
+                };
+                const options = {};
+                for (const key of ["mode", "parser", "windSpeedUnit", "csvDelimiter", "encoding", "pollCommand"]) {
+                    if (value(key)) options[key] = value(key);
+                }
+                if (value("pollIntervalSeconds")) {
+                    const interval = Number(value("pollIntervalSeconds"));
+                    if (!Number.isFinite(interval)) throw new Error("Poll interval must be a number of seconds");
+                    options.pollIntervalSeconds = interval;
+                }
+                if (value("csvFields")) {
+                    options.csvFields = value("csvFields").split(",").map(item => item.trim() || null);
+                }
+                if (value("scale")) {
+                    options.scale = {};
+                    value("scale").split(",").forEach(pair => {
+                        const [sensor, factor] = pair.split("=").map(part => part.trim());
+                        if (!COLLECTOR_SENSORS.includes(sensor) || factor === "" || !Number.isFinite(Number(factor))) {
+                            throw new Error(`Scale entries must look like sensor=number (sensors: ${COLLECTOR_SENSORS.join(", ")})`);
+                        }
+                        options.scale[sensor] = Number(factor);
+                    });
+                }
+                if (value("efmScale")) {
+                    const factor = Number(value("efmScale"));
+                    if (!Number.isFinite(factor) || factor === 0) throw new Error("Electric field scale must be a non-zero number");
+                    options.scale = {electricField: factor};
+                }
+                if (Object.keys(options).length) settings.endpoints[row.dataset.endpointKey] = options;
+            });
+            return settings;
+        }
+
+        document.getElementById("saveCollectorConfig").addEventListener("click", async () => {
+            WeatherNotification.clear();
+            try {
+                const settings = readCollectorForm();
+                const auth = await fetch("/api/auth/me", {cache: "no-store"}).then(r => r.json());
+                const response = await fetch("/api/collector-config", {
+                    method: "PUT",
+                    headers: {"Content-Type": "application/json", "X-CSRF-Token": auth.csrfToken},
+                    body: JSON.stringify({settings})
+                });
+                const payload = await response.json();
+                if (!response.ok) throw new Error(payload.error || `Request failed: ${response.status}`);
+                collectorSettings = payload.settings;
+                const stations = await fetch("/api/station-config", {cache: "no-store"}).then(r => r.json());
+                renderCollectorConfig(stations.stations || []);
+                WeatherNotification.show("Collector settings saved. They apply within a few seconds.", collectorMessage);
+            } catch (error) {
+                collectorMessage.textContent = error.message || "Could not save collector settings.";
+                console.error("Collector configuration save failed", error);
+            }
+        });
+
+        document.getElementById("reloadCollectorConfig").addEventListener("click", async () => {
+            collectorMessage.textContent = "";
+            await loadCollectorConfig();
+        });
+
+        loadStationConfigurations();
+        loadCollectorConfig();
+
+        const maintMessage = document.getElementById("maintenanceMessage");
+        const maintSettingsSelect = document.getElementById("maintSettingsBackupSelect");
+        const restoreButton = document.getElementById("restoreSettingsButton");
+        const restoreDialog = document.getElementById("restoreSettingsDialog");
+
+        function formatBytes(bytes) {
+            if (!Number.isFinite(bytes)) return "--";
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+            if (bytes < 1024 * 1024 * 1024) return `${(bytes / 1048576).toFixed(1)} MB`;
+            return `${(bytes / 1073741824).toFixed(2)} GB`;
+        }
+
+        function backupLabel(item) {
+            return `${item.name} (${new Date(item.created).toLocaleString()}, ${formatBytes(item.bytes)})`;
+        }
+
+        function textCell(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            return cell;
+        }
+
+        function renderMaintenance(settings, status) {
+            document.querySelectorAll("[data-maint-number]").forEach(input => {
+                input.value = settings[input.dataset.maintNumber];
+            });
+            document.getElementById("maintAutoMaintenance").checked = Boolean(settings.autoMaintenance);
+            document.getElementById("maintAutoBackup").checked = Boolean(settings.autoBackup);
+            document.getElementById("maintBackupFolder").value = settings.backupFolder || "";
+
+            const storage = status.storage;
+            const rows = document.getElementById("maintStorageRows");
+            rows.replaceChildren();
+            document.getElementById("maintStorageSummary").textContent = storage
+                ? `Live database: ${formatBytes(storage.databaseBytes)} holding ${storage.totalReadings.toLocaleString()} readings.`
+                : "Storage information is unavailable.";
+            (storage ? storage.stations : []).forEach(station => {
+                const row = document.createElement("tr");
+                row.append(
+                    textCell(station.name),
+                    textCell(station.readings.toLocaleString()),
+                    textCell(station.firstReading ? new Date(station.firstReading).toLocaleDateString() : "--"),
+                    textCell(formatBytes(station.approximateBytes))
+                );
+                rows.appendChild(row);
+            });
+
+            const last = status.lastRun;
+            document.getElementById("maintLastRun").textContent = last
+                ? `Last task: ${last.action} at ${new Date(last.at).toLocaleString()} - ${last.ok ? "OK" : "FAILED"}: ${last.detail}`
+                : "No maintenance task has run yet.";
+
+            document.getElementById("maintBackupFolderInfo").textContent = status.backupFolder
+                ? `Backups are saved in: ${status.backupFolder}`
+                : "The backup folder is not available. Check the folder path above.";
+
+            maintSettingsSelect.replaceChildren();
+            const settingsBackups = status.backups.settings;
+            settingsBackups.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.name;
+                option.textContent = backupLabel(item);
+                maintSettingsSelect.appendChild(option);
+            });
+            if (!settingsBackups.length) {
+                const option = document.createElement("option");
+                option.textContent = "No settings backups yet";
+                maintSettingsSelect.appendChild(option);
+            }
+            restoreButton.disabled = !settingsBackups.length;
+
+            const dataList = document.getElementById("maintDataBackupList");
+            dataList.replaceChildren();
+            status.backups.data.forEach(item => {
+                const entry = document.createElement("li");
+                entry.textContent = backupLabel(item);
+                dataList.appendChild(entry);
+            });
+            if (!status.backups.data.length) {
+                const entry = document.createElement("li");
+                entry.textContent = "No data backups yet.";
+                dataList.appendChild(entry);
+            }
+        }
+
+        async function maintenanceRequest(path, method, body) {
+            const options = {method, cache: "no-store", headers: {}};
+            if (method !== "GET") {
+                const auth = await fetch("/api/auth/me", {cache: "no-store"}).then(r => r.json());
+                options.headers = {"Content-Type": "application/json", "X-CSRF-Token": auth.csrfToken};
+                options.body = JSON.stringify(body || {});
+            }
+            const response = await fetch(path, options);
+            const payload = await response.json();
+            if (!response.ok) throw new Error(payload.error || `Request failed: ${response.status}`);
+            return payload;
+        }
+
+        async function loadMaintenance() {
+            try {
+                const payload = await maintenanceRequest("/api/maintenance", "GET");
+                renderMaintenance(payload.settings, payload.status);
+            } catch (error) {
+                maintMessage.textContent = "Maintenance information unavailable.";
+                console.error("Maintenance load failed", error);
+            }
+        }
+
+        function readMaintenanceForm() {
+            const settings = {
+                autoMaintenance: document.getElementById("maintAutoMaintenance").checked,
+                autoBackup: document.getElementById("maintAutoBackup").checked,
+                backupFolder: document.getElementById("maintBackupFolder").value.trim()
+            };
+            document.querySelectorAll("[data-maint-number]").forEach(input => {
+                settings[input.dataset.maintNumber] = input.value === "" ? null : Number(input.value);
+            });
+            return settings;
+        }
+
+        function bindMaintenanceAction(buttonId, path, busyText, doneText, body) {
+            document.getElementById(buttonId).addEventListener("click", async () => {
+                WeatherNotification.clear();
+                maintMessage.textContent = busyText;
+                try {
+                    const payload = await maintenanceRequest(path, "POST", body ? body() : {});
+                    renderMaintenance(payload.settings, payload.status);
+                    maintMessage.textContent = doneText(payload.result);
+                    WeatherNotification.show(maintMessage.textContent);
+                } catch (error) {
+                    maintMessage.textContent = error.message || "Request failed.";
+                    console.error("Maintenance task failed", error);
+                }
+            });
+        }
+
+        document.getElementById("saveMaintenance").addEventListener("click", async () => {
+            WeatherNotification.clear();
+            try {
+                const payload = await maintenanceRequest("/api/maintenance", "PUT", {settings: readMaintenanceForm()});
+                renderMaintenance(payload.settings, payload.status);
+                WeatherNotification.show("Settings saved.", maintMessage);
+            } catch (error) {
+                maintMessage.textContent = error.message || "Could not save settings.";
+            }
+        });
+
+        bindMaintenanceAction("runThinning", "/api/maintenance/thin",
+            "Applying retention (this can take a while on a large database)...",
+            result => `Done: ${result.rowsRemoved.toLocaleString()} readings combined, ${formatBytes(result.bytesFreed)} freed.`);
+        bindMaintenanceAction("backupDataNow", "/api/maintenance/backup-data",
+            "Backing up data...", result => `Data backup created: ${result.name}`);
+        bindMaintenanceAction("backupSettingsNow", "/api/maintenance/backup-settings",
+            "Backing up settings...", result => `Settings backup created: ${result.name}`);
+
+        restoreButton.addEventListener("click", () => {
+            if (!maintSettingsSelect.value) return;
+            document.getElementById("restoreSettingsSummary").textContent =
+                `Restore ${maintSettingsSelect.selectedOptions[0].textContent}?`;
+            restoreDialog.showModal();
+        });
+        document.getElementById("restoreSettingsCancel").addEventListener("click", () => restoreDialog.close());
+        document.getElementById("restoreSettingsForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            const name = maintSettingsSelect.value;
+            restoreDialog.close();
+            WeatherNotification.clear();
+            maintMessage.textContent = "Restoring settings...";
+            try {
+                const payload = await maintenanceRequest("/api/maintenance/restore-settings", "POST", {name});
+                renderMaintenance(payload.settings, payload.status);
+                maintMessage.textContent = `Restored ${payload.result.restored.join(", ")}. Previous settings saved as ${payload.result.safetyBackup}.`;
+                WeatherNotification.show("Settings restored.");
+                await loadStationConfigurations();
+                await loadCollectorConfig();
+            } catch (error) {
+                maintMessage.textContent = error.message || "Could not restore settings.";
+            }
+        });
+
+        loadMaintenance();
+
+        const HELP_TOPICS = {
+            locations: {
+                title: "Locations and equipment",
+                items: [
+                    ["Location", "Choose an existing location to edit, or use Add location to create a new one. Location IDs are numbers assigned automatically and cannot be changed. Remember to click Save location; nothing is stored until you do."],
+                    ["Display name", "The name shown on the dashboard, History and Reports (up to 80 characters)."],
+                    ["Data source", "Diagnostic simulator produces test data that is kept for 10 minutes only. Live sensor collector reads real sensors using the endpoints below. A location cannot receive live readings while it is set to the simulator."],
+                    ["Location enabled", "Disabled locations are hidden from the dashboard, History and Reports. Their saved data is kept."],
+                    ["Installed equipment", "Tick the devices fitted at this location. This decides which measurements are shown: WindSonic gives wind speed and direction, Boltek EFM-100 gives electric field, MaxiMet GMX300 gives temperature, humidity and pressure."],
+                    ["Delete location", "Permanently deletes the location and all of its readings and events. You are offered a CSV download first. Consider a data backup (see Data Retention and Backups) before deleting."]
+                ]
+            },
+            endpoints: {
+                title: "Live sensor endpoints",
+                items: [
+                    ["What an endpoint is", "The network address the app connects to in order to read a sensor, usually a MOXA NPort serial server on the sensor VLAN."],
+                    ["Host / IP address", "The IP address of the NPort (or other gateway). The computer running the app must be able to reach it."],
+                    ["TCP port", "The TCP port for that serial channel (not the NPort's physical serial port number). MOXA NPorts normally use 4001 for serial port 1, 4002 for port 2, and so on."],
+                    ["Protocol", "The format the sensor sends. Pick WindSonic (Gill ASCII), NMEA MWV, Boltek EFM-100 or CSV. If the data is read incorrectly, the protocol is usually the cause."],
+                    ["Grouped sensors", "Wind speed and direction share one sensor, as do temperature, humidity and pressure. Each group has one address, port and protocol, and the app opens a single connection for it."],
+                    ["Serial settings", "Baud rate, parity and data bits are set on the NPort itself and must match the sensor. The app does not need them."],
+                    ["Testing", "From the app computer, run Test-NetConnection <NPort IP> -Port 4001 in PowerShell. TcpTestSucceeded should be True. Do not enter passwords in these fields."]
+                ]
+            },
+            collector: {
+                title: "Live data collector",
+                items: [
+                    ["What it does", "The built-in collector connects to each live location's endpoints, reads the sensors and posts the readings to the dashboard. It must run on the same computer as the dashboard. Changes apply within a few seconds with no restart."],
+                    ["Dashboard address", "Leave blank for automatic. Only set this if the dashboard runs on a non-standard address or port."],
+                    ["Verify dashboard HTTPS certificate", "Only matters when the dashboard address is https. Leave off for a self-signed certificate."],
+                    ["Post interval", "How often readings are saved, in seconds. A longer interval means a smaller database. 2 seconds is about 43,000 readings per location per day; 10 seconds is about a fifth of that."],
+                    ["Treat value as lost after", "If a sensor sends nothing for this many seconds its measurement is marked lost and alerts are raised."],
+                    ["Connect timeout / Reconnect if no data for", "How long to wait when connecting, and how long a silent connection is tolerated before the collector drops it and reconnects."],
+                    ["Reconnect delay", "The pause between reconnection attempts after a failure."],
+                    ["Settings re-read interval", "How often the collector checks for configuration changes."],
+                    ["Per-endpoint options", "Optional overrides for one address and port. Mode is TCP client (the app connects to the NPort) or server (the NPort connects to the app). Wind speed unit tells the app what the sensor sends so it can convert to knots. For CSV, set the delimiter, the field order (for example windSpeed,windDirection) and scale factors (for example windSpeed=1.94). Leave blank for automatic."]
+                ]
+            },
+            equipment: {
+                title: "Installed equipment",
+                items: [
+                    ["Purpose", "Tick only the devices physically fitted at this location. The ticked devices decide which measurements appear on the dashboard, History, Reports and alerts, and which endpoint rows appear below."],
+                    ["WindSonic anemometer", "Wind speed and wind direction."],
+                    ["Boltek EFM-100", "Electric field (kV/m)."],
+                    ["MaxiMet GMX300", "Temperature, humidity and pressure."],
+                    ["Changing equipment", "Unticking a device hides its measurements but does not delete its saved readings. If a replacement is not in this list, do not pick another device just to make a widget appear; a collector mapping is needed first."]
+                ]
+            },
+            endpointOptions: {
+                title: "Per-endpoint options",
+                items: [
+                    ["When to use", "Leave every field blank unless the sensor needs something unusual. Blank means automatic. There is one entry per address and port used by a live location."],
+                    ["Mode", "Client: the app connects to the NPort (NPort set to TCP Server). Server: the app listens and the NPort connects out (NPort set to TCP Client)."],
+                    ["Parser", "Forces a particular parser instead of using the protocol chosen above."],
+                    ["Wind speed unit", "The unit the sensor sends (for example m/s or knots). The app converts to knots for display."],
+                    ["CSV delimiter and encoding", "For CSV sensors only: the character that separates values (comma by default). Text encoding is a drop-down on CSV sensors only; leave it on ASCII unless the device sends other characters."],
+                    ["CSV fields", "Comma-separated list of what each column is, in order, for example windSpeed,windDirection,temperature. Leave a column empty to skip it."],
+                    ["Scale", "Multiply a value to correct its units, written as sensor=number, for example windSpeed=1.94. Several can be separated by commas."]
+                ]
+            },
+            storage: {
+                title: "Storage",
+                items: [
+                    ["Live database", "The total size on disk of the saved readings and events for live locations."],
+                    ["Readings and oldest reading", "How many readings each location has and the date of the earliest one. Locations with a lot of readings older than the retention period will shrink the next time retention runs."],
+                    ["Approx. size", "Estimated by sharing the file size according to each location's number of readings, so treat it as a guide."],
+                    ["Last task", "The most recent backup or retention task and whether it worked. If it says FAILED the reason is shown."]
+                ]
+            },
+            backups: {
+                title: "Backups",
+                items: [
+                    ["Where backups are saved", "The folder shown above the buttons. Change it with Backup folder in the retention settings."],
+                    ["Settings backups", "Small files. Pick one from the list and choose Restore selected settings to revert. Your current settings are saved first as a pre-restore backup."],
+                    ["Data backups", "Compressed copies of the saved readings. They are not restored from this page; stop the app, unzip the file and replace history_live.sqlite3."],
+                    ["Good practice", "Take a settings backup before changing locations or endpoints, and a data backup before deleting a location or applying retention. Copy important backups to another computer or drive as well."]
+                ]
+            },
+            maintenance: {
+                title: "Data retention and backups",
+                items: [
+                    ["Keep full detail for", "Readings newer than this many days are kept exactly as recorded (default 30, minimum 7). Older readings are combined into one-minute averages, so old gust peaks are smoothed. Events are not thinned."],
+                    ["Nightly job", "After the chosen hour the app makes backups and then thins old readings, once per day. If the app was off at that time, it runs the next time the app is running after that hour."],
+                    ["Apply retention now", "Runs the thinning immediately. It can take a while on a large database. It cannot be undone except from a data backup."],
+                    ["Backups to keep", "Older backups beyond these counts are deleted automatically, oldest first."],
+                    ["Backup folder", "Blank uses a backups folder beside the app. To store backups elsewhere, enter the full path to your chosen backup folder. The application must have permission to write there."],
+                    ["Back up data now", "Saves a compressed copy of the live readings while the app keeps running. To use one, stop the app, unzip it and replace history_live.sqlite3."],
+                    ["Back up settings now", "Saves locations, sensor endpoints, collector options and these retention options. User accounts and per-browser alert thresholds are not included."],
+                    ["Restore selected settings", "Replaces the current settings with a chosen settings backup. A pre-restore backup of the current settings is made first, so you can restore that to undo. Saved readings are never changed."]
+                ]
+            }
+        };
+        const helpDialog = document.getElementById("helpDialog");
+
+        function showHelp(topicId) {
+            const topic = HELP_TOPICS[topicId];
+            if (!topic) return;
+            document.getElementById("helpTitle").textContent = topic.title;
+            const body = document.getElementById("helpBody");
+            body.replaceChildren();
+            topic.items.forEach(([term, text]) => {
+                const paragraph = document.createElement("p");
+                const label = document.createElement("strong");
+                label.textContent = term + ": ";
+                paragraph.append(label, text);
+                body.appendChild(paragraph);
+            });
+            helpDialog.showModal();
+        }
+
+        document.querySelectorAll("[data-help]").forEach(button => {
+            button.addEventListener("click", () => showHelp(button.dataset.help));
+        });
+        document.getElementById("helpClose").addEventListener("click", () => helpDialog.close());
+        helpDialog.addEventListener("click", event => {
+            if (event.target === helpDialog) helpDialog.close();
+        });
+    </script>
+</body>
+</html>

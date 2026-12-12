@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <link rel="stylesheet" href="style.css">
+    <title>Sign in | Hebrides Range</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="login.html" aria-label="Hebrides Range sign in">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Operations</span>
+            </span>
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <section class="widget auth-panel">
+            <h1 id="authHeading">Sign in</h1>
+            <p id="authInstructions">Sign in to view the weather system.</p>
+            <form id="authForm" class="auth-form">
+                <div id="authSourceRow" class="setting-row" hidden>
+                    <label for="authSource">Account type</label>
+                    <select id="authSource">
+                        <option value="local">Local account</option>
+                        <option value="directory">Active Directory</option>
+                    </select>
+                </div>
+                <div class="setting-row">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" required>
+                </div>
+                <div class="setting-row">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="1024" required>
+                </div>
+                <button id="submitButton" type="submit">Sign in</button>
+                <p id="authStatus" class="account-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    <script src="login.js" defer></script>
+</body>
+</html>

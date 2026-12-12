@@ -1,0 +1,155 @@
+[
+  {
+    "stationId": "0",
+    "name": "St. Kilda TOTH",
+    "enabled": true,
+    "dataSource": "live",
+    "devices": [
+      "WindSonic",
+      "Boltek EFM-100",
+      "MaxiMet GMX300"
+    ],
+    "sensors": [
+      "windDirection",
+      "windSpeed",
+      "electricField",
+      "temperature",
+      "humidity",
+      "pressure"
+    ],
+    "network": {
+      "vlanId": "",
+      "subnet": "",
+      "sensors": {
+        "windDirection": {
+          "address": "192.168.0.40",
+          "port": "4001",
+          "protocol": "CSV"
+        },
+        "windSpeed": {
+          "address": "192.168.0.40",
+          "port": "4001",
+          "protocol": "CSV"
+        },
+        "electricField": {
+          "address": "192.168.0.40",
+          "port": "4003",
+          "protocol": "CSV"
+        },
+        "temperature": {
+          "address": "192.168.0.40",
+          "port": "4005",
+          "protocol": "CSV"
+        },
+        "humidity": {
+          "address": "192.168.0.40",
+          "port": "4005",
+          "protocol": "CSV"
+        },
+        "pressure": {
+          "address": "192.168.0.40",
+          "port": "4005",
+          "protocol": "CSV"
+        }
+      }
+    }
+  },
+  {
+    "stationId": "1",
+    "name": "St. Kilda BOTH",
+    "enabled": true,
+    "dataSource": "live",
+    "devices": [
+      "WindSonic"
+    ],
+    "sensors": [
+      "windDirection",
+      "windSpeed"
+    ],
+    "network": {
+      "vlanId": "",
+      "subnet": "",
+      "sensors": {
+        "windDirection": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "windSpeed": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "electricField": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "temperature": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "humidity": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "pressure": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        }
+      }
+    }
+  },
+  {
+    "stationId": "2",
+    "name": "RCB",
+    "enabled": true,
+    "dataSource": "live",
+    "devices": [
+      "WindSonic"
+    ],
+    "sensors": [
+      "windDirection",
+      "windSpeed"
+    ],
+    "network": {
+      "vlanId": "",
+      "subnet": "",
+      "sensors": {
+        "windDirection": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "windSpeed": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "electricField": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "temperature": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "humidity": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        },
+        "pressure": {
+          "address": "",
+          "port": "",
+          "protocol": ""
+        }
+      }
+    }
+  }
+]

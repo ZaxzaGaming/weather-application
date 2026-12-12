@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Temperature unit tests</title>
+    <script src="../speed-units.js"></script>
+    <script src="temperature_units.js"></script>
+</head>
+<body>
+    <pre id="result">Running tests...</pre>
+    <script>
+        (async () => { try {
+            const result = await testTemperatureUnits();
+            document.getElementById("result").textContent =
+                `PASS: ${result.assertions} assertions`;
+        } catch(error) {
+            document.getElementById("result").textContent = `FAIL: ${error.message}`;
+            throw error;
+        } })();
+    </script>
+</body>
+</html>

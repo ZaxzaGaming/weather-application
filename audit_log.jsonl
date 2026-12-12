@@ -1,0 +1,136 @@
+{"at":"2026-11-07T12:20:28+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T12:23:55+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layout, username; user: admin"}
+{"at":"2026-11-07T12:24:00+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layout, username; user: butec"}
+{"at":"2026-11-07T12:24:03+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layout, username; user: admin"}
+{"at":"2026-11-07T12:24:11+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layout, username; user: admin"}
+{"at":"2026-11-07T12:24:12+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layout, username; user: admin"}
+{"at":"2026-11-07T12:25:09+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-11-07T12:47:20+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}
+{"at":"2026-11-07T12:47:39+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}
+{"at":"2026-11-07T13:23:54+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:18:33+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:19:02+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:19:13+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T14:19:14+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-11-07T14:21:13+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:22:19+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:23:11+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:25:38+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:26:54+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T14:27:29+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T14:27:30+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-11-07T14:28:06+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T14:28:08+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T14:28:09+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T14:28:09+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T14:28:10+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T14:28:10+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T14:28:11+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T14:28:21+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-11-07T14:28:44+00:00","user":"admin","action":"POST /api/admin/users","detail":"fields: password, role, username; user: tracking"}
+{"at":"2026-11-07T14:28:51+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: tracking"}
+{"at":"2026-11-07T14:28:53+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: tracking"}
+{"at":"2026-11-07T14:30:05+00:00","user":"admin","action":"POST /api/admin/users","detail":"fields: password, role, username; user: move-con"}
+{"at":"2026-11-07T14:30:11+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: move-con"}
+{"at":"2026-11-07T14:30:14+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: move-con"}
+{"at":"2026-11-07T14:31:23+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: move-con"}
+{"at":"2026-11-07T14:31:24+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: move-con"}
+{"at":"2026-11-07T14:31:26+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: move-con"}
+{"at":"2026-11-07T14:31:28+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: move-con"}
+{"at":"2026-11-07T14:31:40+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: user"}
+{"at":"2026-11-07T14:31:41+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: user"}
+{"at":"2026-11-07T14:32:59+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T14:33:33+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:01:06+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:02:06+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:02:49+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:02:56+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:04:15+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T17:04:19+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T17:04:20+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T17:04:21+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T17:04:21+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T17:04:22+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-11-07T17:04:26+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T17:04:26+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T17:04:27+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-11-07T17:04:33+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T17:04:34+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T17:04:39+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-11-07T17:04:41+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-11-07T17:05:23+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T17:05:43+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T17:12:42+00:00","user":"butec","action":"PUT /api/preferences","detail":"fields: thresholds"}
+{"at":"2026-11-07T17:17:01+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T17:18:12+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:18:53+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T17:26:37+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T18:11:46+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}
+{"at":"2026-11-07T18:26:24+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T18:38:32+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T18:49:08+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T18:54:38+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T18:54:51+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T18:55:22+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T18:55:52+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-11-07T18:59:56+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T19:00:01+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T19:00:04+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T19:00:07+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T19:02:38+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-07T19:07:08+00:00","user":"admin","action":"PUT /api/preferences","detail":"fields: thresholds"}
+{"at":"2026-11-07T19:09:27+00:00","user":"admin","action":"PUT /api/preferences","detail":"fields: thresholds"}
+{"at":"2026-11-07T19:14:11+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-11-08T13:19:39+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}
+{"at":"2026-11-08T13:19:52+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}
+{"at":"2026-11-28T14:25:53+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}
+{"at":"2026-11-28T14:27:28+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-12-03T17:05:30+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-12-03T17:12:00+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-12-03T17:12:13+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-12-03T17:12:13+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-12-03T17:12:14+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-12-03T17:12:14+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: admin"}
+{"at":"2026-12-03T17:12:27+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:12:28+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:12:28+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:12:29+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:12:33+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:13:18+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:13:19+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:13:20+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:13:20+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:13:21+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:14:02+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: move-con"}
+{"at":"2026-12-03T17:14:03+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: move-con"}
+{"at":"2026-12-03T17:15:09+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: tracking"}
+{"at":"2026-12-03T17:15:10+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: tracking"}
+{"at":"2026-12-03T17:16:49+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: user"}
+{"at":"2026-12-03T17:16:50+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: user"}
+{"at":"2026-12-03T17:21:22+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:21:24+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:21:32+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: move-con"}
+{"at":"2026-12-03T17:21:32+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: move-con"}
+{"at":"2026-12-03T17:23:25+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: user"}
+{"at":"2026-12-03T17:23:26+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: allowedStationIds, enabled, role, username; user: user"}
+{"at":"2026-12-03T17:24:09+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:24:11+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:24:20+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:34:42+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:34:44+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:34:45+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:52:02+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:52:03+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:52:08+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:52:09+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T17:52:41+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: tracking"}
+{"at":"2026-12-03T17:52:41+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: tracking"}
+{"at":"2026-12-03T17:52:50+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-12-03T17:52:58+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-12-03T17:53:04+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-12-03T17:55:08+00:00","user":"admin","action":"PUT /api/preferences","detail":"fields: thresholds"}
+{"at":"2026-12-03T17:55:55+00:00","user":"admin","action":"PUT /api/station-config","detail":"fields: stations"}
+{"at":"2026-12-03T17:59:07+00:00","user":"admin","action":"PUT /api/dashboard-layout","detail":"fields: active, layouts"}
+{"at":"2026-12-03T17:59:13+00:00","user":"admin","action":"PUT /api/dashboard-layout/assignment","detail":"fields: layouts, username; user: butec"}
+{"at":"2026-12-03T17:59:14+00:00","user":"admin","action":"PUT /api/admin/users","detail":"fields: enabled, role, username; user: butec"}
+{"at":"2026-12-03T18:05:30+00:00","user":"admin","action":"POST /api/admin/server-action","detail":"fields: action"}

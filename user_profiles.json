@@ -1,0 +1,56 @@
+{
+  "preferences": {
+    "admin": {
+      "theme": "daylight",
+      "windSpeedUnit": "mph",
+      "temperatureUnit": "c",
+      "thresholds": {
+        "windSpeedWarning": 39.99899198716695,
+        "windSpeedDanger": 50.000912425409226,
+        "electricFieldWarning": 20,
+        "electricFieldDanger": 50,
+        "humidityWarning": 90,
+        "humidityDanger": 95,
+        "pressureWarning": 1009,
+        "pressureDanger": 1005,
+        "temperatureWarning": 30,
+        "temperatureDanger": 35
+      }
+    },
+    "butec": {
+      "theme": "daylight",
+      "windSpeedUnit": "kts",
+      "temperatureUnit": "c",
+      "thresholds": {
+        "windSpeedWarning": 39,
+        "windSpeedDanger": 50,
+        "electricFieldWarning": 7.9,
+        "electricFieldDanger": 15,
+        "humidityWarning": 90,
+        "humidityDanger": 95,
+        "pressureWarning": 1000,
+        "pressureDanger": 990,
+        "temperatureWarning": 30,
+        "temperatureDanger": 35
+      }
+    },
+    "move-con": {
+      "theme": "daylight",
+      "windSpeedUnit": "kts",
+      "temperatureUnit": "c",
+      "thresholds": {
+        "windSpeedWarning": 40,
+        "windSpeedDanger": 50,
+        "electricFieldWarning": 8,
+        "electricFieldDanger": 15,
+        "humidityWarning": 90,
+        "humidityDanger": 95,
+        "pressureWarning": 1000,
+        "pressureDanger": 990,
+        "temperatureWarning": 30,
+        "temperatureDanger": 35
+      }
+    }
+  },
+  "directoryUsers": {}
+}

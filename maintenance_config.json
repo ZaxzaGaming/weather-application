@@ -1,0 +1,9 @@
+{
+  "retentionDays": 30,
+  "autoMaintenance": true,
+  "autoBackup": true,
+  "runHour": 3,
+  "dataBackupsToKeep": 3,
+  "settingsBackupsToKeep": 20,
+  "backupFolder": ""
+}

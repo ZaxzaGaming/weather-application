@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notification tests</title>
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        window.fetch = async () => ({ok: true, json: async () => ({
+            preferences: {theme: "signal", windSpeedUnit: "kts", temperatureUnit: "c", thresholds: {}}
+        })});
+    </script>
+    <script src="../theme.js"></script>
+</head>
+<body>
+    <span id="inlineStatus">Previous error</span>
+    <pre id="result">Running tests...</pre>
+    <script src="notification.js"></script>
+</body>
+</html>

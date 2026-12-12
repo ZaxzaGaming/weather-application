@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <title>System Health | Hebrides Range</title>
+    <script src="theme.js"></script>
+    <script src="app-version.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="preferences.html">Preferences</a>
+        </nav>
+    </header>
+
+    <main class="dashboard settings-page health-page">
+        <section class="widget">
+            <h2>Warnings</h2>
+            <div id="healthWarnings" class="health-warnings" aria-live="polite">Loading…</div>
+        </section>
+        <section class="widget">
+            <h2>Sensors</h2>
+            <div class="table-scroll">
+                <table class="health-table">
+                    <thead>
+                        <tr><th>Location</th><th>Sensor</th><th>Status</th><th>Last reported</th><th>Dropouts 24h</th><th>Dropouts 7d</th></tr>
+                    </thead>
+                    <tbody id="sensorHealthBody"></tbody>
+                </table>
+            </div>
+        </section>
+        <section class="widget">
+            <h2>Storage &amp; backups</h2>
+            <div id="storageHealth" class="health-storage"></div>
+        </section>
+        <section class="widget">
+            <h2>Audit log <small>(latest 200 changes)</small></h2>
+            <div class="table-scroll">
+                <table class="health-table">
+                    <thead>
+                        <tr><th>When</th><th>Who</th><th>Action</th><th>Details</th></tr>
+                    </thead>
+                    <tbody id="auditBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="health.js"></script>
+</body>
+</html>

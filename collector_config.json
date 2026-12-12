@@ -1,0 +1,27 @@
+{
+  "apiBaseUrl": "",
+  "verifyTls": false,
+  "postIntervalSeconds": 2,
+  "staleAfterSeconds": 10,
+  "connectTimeoutSeconds": 5,
+  "readTimeoutSeconds": 30,
+  "reconnectDelaySeconds": 5,
+  "configReloadSeconds": 5,
+  "endpoints": {
+    "192.168.0.40:1": {
+      "parser": "nmea",
+      "pollIntervalSeconds": 1
+    },
+    "192.168.0.40:3": {
+      "parser": "efm100"
+    },
+    "192.168.0.40:5": {
+      "parser": "csv",
+      "csvFields": [
+        "temperature",
+        "humidity",
+        "pressure"
+      ]
+    }
+  }
+}

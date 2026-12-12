@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <title>Weather Reports | Hebrides Range</title>
+    <script src="theme.js"></script>
+    <script src="speed-units.js"></script>
+    <script src="app-version.js" defer></script>
+    <script>
+        document.write(
+            '<link rel="stylesheet" href="style.css?t=' +
+            Date.now() +
+            '">'
+        );
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <a class="nav-current" href="reports.html" aria-current="page">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="preferences.html">Preferences</a>
+        </nav>
+    </header>
+
+    <main class="report-layout">
+        <form id="reportForm" class="widget report-controls">
+            <div class="report-filter-grid">
+                <div class="setting-row">
+                    <label for="reportStation">Station</label>
+                    <select id="reportStation" required></select>
+                </div>
+                <div class="setting-row">
+                    <label for="reportStart">From</label>
+                    <input id="reportStart" type="datetime-local" required>
+                </div>
+                <div class="setting-row">
+                    <label for="reportEnd">To</label>
+                    <input id="reportEnd" type="datetime-local" required>
+                </div>
+            </div>
+            <div class="report-actions">
+                <div class="report-presets" role="group" aria-label="Quick date range">
+                    <button type="button" class="secondary" data-range="1">24 hours</button>
+                    <button type="button" class="secondary" data-range="7">7 days</button>
+                    <button type="button" class="secondary" data-range="30">30 days</button>
+                </div>
+                <div class="report-commands">
+                    <span id="reportStatus" role="status" aria-live="polite">Select a station and date range.</span>
+                    <button type="submit">Generate report</button>
+                    <button type="button" id="exportReport" class="secondary" disabled>Export CSV</button>
+                </div>
+            </div>
+        </form>
+
+        <section class="widget">
+            <div class="report-section-heading">
+                <div>
+                    <span class="sensor-kicker">PERIOD OVERVIEW</span>
+                    <h2 id="reportHeading">No report generated</h2>
+                </div>
+            </div>
+            <div id="reportSummary" class="report-summary-grid">
+                <div class="report-summary-item"><span>Readings</span><strong>--</strong></div>
+                <div class="report-summary-item"><span>Alert transitions</span><strong>--</strong></div>
+                <div class="report-summary-item"><span>Sensor transitions</span><strong>--</strong></div>
+                <div class="report-summary-item"><span>Station transitions</span><strong>--</strong></div>
+            </div>
+        </section>
+
+        <section class="widget">
+            <h2>Sensor Summary</h2>
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Measurement</th>
+                            <th scope="col">Samples</th>
+                            <th scope="col">Missing</th>
+                            <th scope="col">Minimum</th>
+                            <th scope="col">Average</th>
+                            <th scope="col">Maximum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportMetrics">
+                        <tr><td colspan="6">Generate a report to view sensor statistics.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="widget" id="reportGustSection" hidden>
+            <h2>Wind Gusts</h2>
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Measurement</th>
+                            <th scope="col">Speed</th>
+                            <th scope="col">Direction at peak</th>
+                            <th scope="col">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportGusts"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="widget">
+            <h2>Recorded Events</h2>
+            <div class="report-table-wrap">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Time</th>
+                            <th scope="col">Event</th>
+                            <th scope="col">Sensor</th>
+                            <th scope="col">Severity</th>
+                            <th scope="col">Value</th>
+                            <th scope="col">Threshold</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportEvents">
+                        <tr><td colspan="6">No report generated.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p id="reportEventLimit" class="report-note"></p>
+        </section>
+    </main>
+
+    <script>
+        document.write(
+            '<script src="reports.js?t=' +
+            Date.now() +
+            '"><\/script>'
+        );
+    </script>
+</body>
+</html>

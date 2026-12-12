@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User layout access tests</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div id="accountList"></div>
+    <span id="accountStatus"></span>
+    <span id="createStatus"></span>
+    <form id="createAccountForm"></form>
+    <pre id="result">Running tests...</pre>
+    <script>
+        window.requests = [];
+        window.WeatherNotification = {clear() {}, show(message, status) {
+            if (status) status.textContent = "";
+        }};
+        window.fetch = async (url, options = {}) => {
+            window.requests.push({url, method: options.method, body: options.body});
+            const data = url === "/api/auth/me"
+                ? {username: "admin", csrfToken: "test"}
+                : url === "/api/admin/users"
+                    ? {users: [
+                        {username: "admin", role: "admin", enabled: true},
+                        {username: "directory-admin", role: "admin", enabled: true, authSource: "directory"},
+                        {username: "viewer", role: "viewer", enabled: true}
+                    ]}
+                    : {active: "Default", layouts: {Default: {}, Wall: {}}, assignments: {viewer: ["Wall"]}};
+            return {ok: true, json: async () => data};
+        };
+    </script>
+    <script src="../users.js"></script>
+    <script src="user_layout_access.js"></script>
+</body>
+</html>

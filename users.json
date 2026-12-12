@@ -1,0 +1,59 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "role": "admin",
+      "enabled": true,
+      "allowedStationIds": null,
+      "salt": "21f92adaa698ba8fe2c3a9494ad77120",
+      "passwordHash": "dc557f9ccebf6589ff5595f720d3733069e7ae02721dd3ab17bb3c84094e6f4e"
+    },
+    {
+      "username": "user",
+      "role": "viewer",
+      "enabled": true,
+      "allowedStationIds": [
+        "0",
+        "1"
+      ],
+      "salt": "98b405cc360bfdb67a582b66538c1fe4",
+      "passwordHash": "1d9b7deb51a97212f3e8ce23dce2bc404809bb29e3dbf441ad8bd17dbb4a3b0b"
+    },
+    {
+      "username": "butec",
+      "role": "viewer",
+      "enabled": true,
+      "allowedStationIds": [
+        "0",
+        "1",
+        "2"
+      ],
+      "salt": "6abc2fc3a52ae102e3a81dfc6778fe3f",
+      "passwordHash": "7abb23c15038ab8f0fcc2a34cf6eb89fd005589f9944d5d338dcbd3da32328c2"
+    },
+    {
+      "username": "tracking",
+      "role": "viewer",
+      "enabled": true,
+      "allowedStationIds": [
+        "0",
+        "1",
+        "2"
+      ],
+      "salt": "e0755806b96396c5b55f304e06df5aa4",
+      "passwordHash": "fa37e311324126ae70826f3bde772f5b8596a8701b17c6109d2e2b55ebf30239"
+    },
+    {
+      "username": "move-con",
+      "role": "viewer",
+      "enabled": true,
+      "allowedStationIds": [
+        "0",
+        "1",
+        "2"
+      ],
+      "salt": "b53471c6369a760089a0caf041ba97fe",
+      "passwordHash": "112d586fb3216fc9d47a3e4be6d62bfb8db6d4d4b53b4d1250302e7971960951"
+    }
+  ]
+}

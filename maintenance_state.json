@@ -1,0 +1,9 @@
+{
+  "lastScheduledDate": "2026-12-03",
+  "lastRun": {
+    "action": "thin",
+    "ok": true,
+    "detail": "Removed 0 readings older than 30 days, freed 0.0 MB",
+    "at": "2026-12-03T17:05:34+00:00"
+  }
+}

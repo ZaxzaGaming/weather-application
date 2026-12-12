@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="speed-units.js"></script>
+    <script src="app-version.js" defer></script>
+    <title>My Preferences | Hebrides Range</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a class="nav-current" href="preferences.html" aria-current="page">Preferences</a>
+        </nav>
+    </header>
+
+    <main class="dashboard settings-page">
+        <section class="widget appearance-widget">
+            <h2>Appearance</h2>
+            <div class="setting-row appearance-row">
+                <label for="themeSelect">Dashboard theme</label>
+                <select id="themeSelect">
+                    <option value="signal">Signal Green</option>
+                    <option value="daylight">Daylight</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="ember">Ember</option>
+                    <option value="graphite">Graphite</option>
+                </select>
+                <div id="themePreview" class="theme-preview" aria-label="Selected theme palette">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="widget">
+            <h2>Units</h2>
+            <p class="pref-hint">Alert thresholds below are shown in the units you choose here.</p>
+            <div class="pref-units-grid">
+                <div class="setting-row">
+                    <label for="windSpeedUnit">Wind speed</label>
+                    <select id="windSpeedUnit">
+                        <option value="kts">Knots (kts)</option>
+                        <option value="mph">Miles per hour (mph)</option>
+                        <option value="kmh">Kilometres per hour (km/h)</option>
+                        <option value="ms">Metres per second (m/s)</option>
+                    </select>
+                    <span id="windSpeedUnitStatus" class="status-message" role="status" aria-live="polite"></span>
+                </div>
+                <div class="setting-row">
+                    <label for="temperatureUnit">Temperature</label>
+                    <select id="temperatureUnit">
+                        <option value="c">Celsius (°C)</option>
+                        <option value="f">Fahrenheit (°F)</option>
+                    </select>
+                    <span id="temperatureUnitStatus" class="status-message" role="status" aria-live="polite"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="widget">
+            <h2>Alert thresholds</h2>
+            <p class="pref-hint">Set when each reading is flagged as a warning or as dangerous.</p>
+            <form id="threshold-form">
+                <div class="threshold-list">
+                    <fieldset class="threshold-group">
+                        <legend>Wind speed (<span data-wind-unit-label>kts</span>)</legend>
+                        <div class="setting-row"><label for="windSpeedWarning">Warning</label><input id="windSpeedWarning" type="number" min="0" step="any"></div>
+                        <div class="setting-row"><label for="windSpeedDanger">Dangerous</label><input id="windSpeedDanger" type="number" min="0" step="any"></div>
+                    </fieldset>
+                    <fieldset class="threshold-group">
+                        <legend>Electric field (kV/m)</legend>
+                        <div class="setting-row"><label for="electricFieldWarning">Warning</label><input id="electricFieldWarning" type="number" min="0" step="0.1"></div>
+                        <div class="setting-row"><label for="electricFieldDanger">Dangerous</label><input id="electricFieldDanger" type="number" min="0" step="0.1"></div>
+                    </fieldset>
+                    <fieldset class="threshold-group">
+                        <legend>Humidity (%)</legend>
+                        <div class="setting-row"><label for="humidityWarning">Warning</label><input id="humidityWarning" type="number" min="0" max="100" step="0.1"></div>
+                        <div class="setting-row"><label for="humidityDanger">Dangerous</label><input id="humidityDanger" type="number" min="0" max="100" step="0.1"></div>
+                    </fieldset>
+                    <fieldset class="threshold-group">
+                        <legend>Pressure (hPa)</legend>
+                        <div class="setting-row"><label for="pressureWarning">Warning</label><input id="pressureWarning" type="number" min="900" max="1100" step="0.1"></div>
+                        <div class="setting-row"><label for="pressureDanger">Dangerous</label><input id="pressureDanger" type="number" min="900" max="1100" step="0.1"></div>
+                    </fieldset>
+                    <fieldset class="threshold-group">
+                        <legend>Temperature (<span data-temperature-unit-label>°C</span>)</legend>
+                        <div class="setting-row"><label for="temperatureWarning">Warning</label><input id="temperatureWarning" type="number" min="-50" max="100" step="any"></div>
+                        <div class="setting-row"><label for="temperatureDanger">Dangerous</label><input id="temperatureDanger" type="number" min="-50" max="100" step="any"></div>
+                    </fieldset>
+                </div>
+                <div class="button-row">
+                    <button type="submit">Save thresholds</button>
+                    <button type="button" id="reset-defaults" class="secondary">Reset defaults</button>
+                    <span id="preferencesStatus" class="status-message" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+        </section>
+
+        <section class="widget">
+            <h2>Change password</h2>
+            <form id="change-password-form" class="account-create-form">
+                <div class="setting-row">
+                    <label for="currentPassword">Current password</label>
+                    <input id="currentPassword" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="station-config-grid">
+                    <div class="setting-row">
+                        <label for="newPassword">New password</label>
+                        <input id="newPassword" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required>
+                    </div>
+                    <div class="setting-row">
+                        <label for="confirmPassword">Confirm new password</label>
+                        <input id="confirmPassword" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required>
+                    </div>
+                </div>
+                <div class="button-row">
+                    <button id="changePasswordButton" type="submit">Change password</button>
+                    <span id="passwordStatus" class="status-message" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="preferences.js" defer></script>
+</body>
+</html>

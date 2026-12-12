@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="app-version.js" defer></script>
+    <title>User Access | Hebrides Range</title>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="history.html">History</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="preferences.html">Preferences</a>
+            <a class="nav-current" href="users.html" aria-current="page">Users</a>
+        </nav>
+    </header>
+
+    <main class="dashboard settings-page">
+        <section class="widget">
+            <h2>Create account</h2>
+            <form id="createAccountForm" class="account-create-form">
+                <div class="station-config-grid">
+                    <div class="setting-row">
+                        <label for="newUsername">Username</label>
+                        <input id="newUsername" minlength="3" maxlength="32" autocomplete="off" required>
+                    </div>
+                    <div class="setting-row">
+                        <label for="newPassword">Initial password</label>
+                        <input id="newPassword" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required>
+                    </div>
+                    <div class="setting-row">
+                        <label for="newRole">Role</label>
+                        <select id="newRole">
+                            <option value="viewer">Viewer</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-row">
+                    <button type="submit">Create account</button>
+                    <span id="createStatus" class="account-status" role="status" aria-live="polite"></span>
+                </div>
+            </form>
+        </section>
+
+        <section class="widget">
+            <h2>Accounts</h2>
+            <div id="accountList" class="account-list" aria-live="polite"></div>
+            <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <script src="users.js" defer></script>
+</body>
+</html>

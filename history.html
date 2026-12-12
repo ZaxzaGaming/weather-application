@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+    <title>Weather History | Hebrides Range</title>
+    <script src="theme.js"></script>
+    <script src="speed-units.js"></script>
+    <script src="app-version.js" defer></script>
+    <script>
+        document.write(
+            '<link rel="stylesheet" href="style.css?t=' +
+            Date.now() +
+            '">'
+        );
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Dashboard</a>
+            <a class="nav-current" href="history.html" aria-current="page">History</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="preferences.html">Preferences</a>
+        </nav>
+    </header>
+
+    <form id="historyForm" class="history-controls">
+        <label for="historyStation">Station</label>
+        <select id="historyStation" required></select>
+        <label for="historyDateTime">Date and time</label>
+        <input id="historyDateTime" type="datetime-local" required>
+        <button type="submit">View reading</button>
+        <div id="historyMessage" role="status" aria-live="polite">Loading history...</div>
+    </form>
+
+    <div id="selectedTimestamp" class="history-selection">Select a saved date and time.</div>
+
+    <main class="dashboard">
+        <section class="widget" data-sensor="windDirection">
+            <h2>Wind Direction</h2>
+            <div class="dial dial-direction">
+                <svg id="historyCompass" width="320" height="320" viewBox="-40 -40 320 320">
+                    <circle cx="120" cy="120" r="105" class="dial-ring"></circle>
+                </svg>
+                <div id="historyDirectionNeedle" class="history-direction-needle"></div>
+                <div class="hub"></div>
+                <div class="dial-readout"><span id="historyDirectionValue">--°</span></div>
+            </div>
+            <div class="wind-speed-stats">
+                <div class="stat-box stat-good">
+                    <div class="stat-title">1 MIN AVG</div>
+                    <div id="historyDirectionAvg1" class="stat-value">--°</div>
+                </div>
+                <div class="stat-box stat-good">
+                    <div class="stat-title">10 MIN AVG</div>
+                    <div id="historyDirectionAvg10" class="stat-value">--°</div>
+                </div>
+            </div>
+            <div class="wind-speed-stats wind-gust-stats">
+                <div class="stat-box stat-good">
+                    <div class="stat-title">1 MIN GUST</div>
+                    <div id="historyDirectionGust1" class="stat-value">--°</div>
+                </div>
+                <div class="stat-box stat-good">
+                    <div class="stat-title">10 MIN GUST</div>
+                    <div id="historyDirectionGust10" class="stat-value">--°</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="widget" data-sensor="windDirection">
+            <h2>Wind Direction Trend</h2>
+            <div id="directionChartTitle" class="chart-title">Previous hour</div>
+            <div class="chart-container"><canvas id="historyDirectionChart"></canvas></div>
+        </section>
+
+        <section class="widget" data-sensor="windSpeed">
+            <h2>Wind Speed</h2>
+            <div class="dial">
+                <svg id="historySpeedGauge" width="320" height="320" viewBox="-40 -40 320 320">
+                    <defs>
+                        <mask id="history-gauge-cutout-mask">
+                            <rect x="-40" y="-40" width="320" height="320" fill="white"></rect>
+                            <polygon points="120,120 -40,280 280,280" fill="black"></polygon>
+                        </mask>
+                    </defs>
+                    <circle cx="120" cy="120" r="105" class="dial-ring" mask="url(#history-gauge-cutout-mask)"></circle>
+                </svg>
+                <div id="historySpeedNeedle" class="history-speed-needle"></div>
+                <div class="hub"></div>
+                <div class="dial-readout"><span id="historySpeedValue">-- kts</span></div>
+            </div>
+            <div class="wind-speed-stats">
+                <div class="stat-box stat-good">
+                    <div class="stat-title">1 MIN AVG</div>
+                    <div id="historySpeedAvg1" class="stat-value">--</div>
+                </div>
+                <div class="stat-box stat-good">
+                    <div class="stat-title">10 MIN AVG</div>
+                    <div id="historySpeedAvg10" class="stat-value">--</div>
+                </div>
+            </div>
+            <div class="wind-speed-stats wind-gust-stats">
+                <div class="stat-box stat-good">
+                    <div class="stat-title">1 MIN GUST</div>
+                    <div id="historySpeedGust1" class="stat-value">--</div>
+                </div>
+                <div class="stat-box stat-good">
+                    <div class="stat-title">10 MIN GUST</div>
+                    <div id="historySpeedGust10" class="stat-value">--</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="widget" data-sensor="windSpeed">
+            <h2>Wind Speed Trend</h2>
+            <div id="speedChartTitle" class="chart-title">Previous hour</div>
+            <div class="chart-container"><canvas id="historySpeedChart"></canvas></div>
+        </section>
+
+        <section class="widget sensor-summary history-readings" data-sensor-group>
+            <div class="sensor-summary-head">
+                <div>
+                    <span class="sensor-kicker">HISTORICAL SAMPLE</span>
+                    <h2>Environmental Readings</h2>
+                </div>
+                <span class="sensor-count">04 CHANNELS</span>
+            </div>
+
+            <div class="sensor-reading-grid">
+                <div class="sensor-reading sensor-reading-field" data-sensor="electricField">
+                    <h3>Electric Field</h3>
+                    <div id="historyField" class="small-value good">-- kV/m</div>
+                </div>
+                <div class="sensor-reading sensor-reading-temperature" data-sensor="temperature">
+                    <h3>Temperature</h3>
+                    <div id="historyTemperature" class="small-value good">-- °C</div>
+                </div>
+                <div class="sensor-reading sensor-reading-humidity" data-sensor="humidity">
+                    <h3>Humidity</h3>
+                    <div id="historyHumidity" class="small-value good">-- %</div>
+                </div>
+                <div class="sensor-reading sensor-reading-pressure" data-sensor="pressure">
+                    <h3>Pressure</h3>
+                    <div id="historyPressure" class="small-value good">-- hPa</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="widget">
+            <h2>Alerts at Selected Time</h2>
+            <div id="historyAlerts">Select a saved reading.</div>
+        </section>
+
+        <section class="widget">
+            <h2>Station Events in Previous Hour</h2>
+            <div id="historyEvents">Select a saved reading.</div>
+        </section>
+    </main>
+
+    <script>
+        document.write(
+            '<script src="history.js?t=' +
+            Date.now() +
+            '"><\/script>'
+        );
+    </script>
+</body>
+</html>

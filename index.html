@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="weather-app.ico">
+
+    <title>
+        Hebrides Range Weather Dashboard
+    </title>
+
+    <script src="theme.js"></script>
+    <script src="speed-units.js"></script>
+    <script src="app-version.js" defer></script>
+
+    <script>
+document.write(
+    '<link rel="stylesheet" href="style.css?t=' +
+    Date.now() +
+    '">'
+);
+</script>
+
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hebrides Range dashboard">
+            <img src="favicon.svg" alt="" width="36" height="36">
+            <span class="brand-copy">
+                <strong>Hebrides Range</strong>
+                <span>Weather Station</span>
+                <span class="brand-version" data-app-version>v1.0.0</span>
+            </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a class="nav-current" href="index.html" aria-current="page">Dashboard</a>
+            <a href="history.html">History</a>
+            <a href="reports.html">Reports</a>
+            <a href="settings.html">Settings</a>
+            <a href="preferences.html">Preferences</a>
+        </nav>
+    </header>
+
+    <section class="status-strip" aria-label="Current system status">
+        <div class="status-cell station-selector-cell">
+            <label class="status-label" for="dashboardLayoutSelect">Layout</label>
+            <select id="dashboardLayoutSelect" aria-label="Dashboard layout"></select>
+        </div>
+        <div class="status-cell">
+            <span class="status-label">System</span>
+            <div class="status-value">
+                <span id="systemStatusLed" class="status-led led-green" aria-hidden="true"></span>
+                <strong id="systemStatusText">ONLINE</strong>
+            </div>
+        </div>
+        <div class="status-cell" data-strip-sensor="electricField">
+            <span class="status-label">Electric Field</span>
+            <div id="fieldStatus" class="normal">NORMAL</div>
+        </div>
+        <div class="status-cell status-updated">
+            <span class="status-label">Last updated</span>
+            <time id="timestamp">Waiting for data...</time>
+        </div>
+    </section>
+
+    <section id="noLocationsNotice" class="widget no-locations-notice" role="alert" hidden>
+        <h2>No locations available</h2>
+        <p id="noLocationsMessage"></p>
+    </section>
+
+    <main class="dashboard">
+    </main>
+
+    <!--
+    Widget templates: one per widget type. Layouts clone these into the
+    dashboard, so a layout can show the same widget for several locations.
+    Element lookups inside a clone use data-el instead of id attributes.
+    -->
+
+    <template data-widget-template="wind-direction">
+
+        <section class="widget" data-sensor="windDirection">
+
+            <h2>
+                Wind Direction
+                <span class="widget-station" data-el="stationBadge" hidden></span>
+            </h2>
+
+            <div class="dial dial-direction">
+
+                <svg
+                    data-el="directionCompass"
+                    width="320"
+                    height="320"
+                    viewBox="-40 -40 320 320">
+
+                    <circle
+                        cx="120"
+                        cy="120"
+                        r="105"
+                        class="dial-ring" />
+
+                </svg>
+
+                <div class="wind-needle" data-el="windNeedle"></div>
+
+                <div class="hub"></div>
+
+                <div class="dial-readout">
+
+                    <span data-el="directionValue">
+                        000°
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="wind-speed-stats ">
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        1 MIN AVG
+                    </div>
+
+                    <div
+                        data-el="avg1min"
+                        class="stat-value">
+
+                        0.0
+
+                    </div>
+
+                </div>
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        10 MIN AVG
+                    </div>
+
+                    <div
+                        data-el="avg10min"
+                        class="stat-value">
+
+                        0.0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="wind-speed-stats wind-gust-stats">
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        1 MIN GUST
+                    </div>
+
+                    <div
+                        data-el="gustDirection1min"
+                        class="stat-value">
+
+                        N/A
+
+                    </div>
+
+                </div>
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        10 MIN GUST
+                    </div>
+
+                    <div
+                        data-el="gustDirection10min"
+                        class="stat-value">
+
+                        N/A
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </template>
+
+    <template data-widget-template="wind-direction-trend">
+
+        <section class="widget" data-sensor="windDirection">
+
+            <h2>
+                Wind Direction Trend
+                <span class="widget-station" data-el="stationBadge" hidden></span>
+            </h2>
+
+            <div class="chart-title">
+                Wind Direction Trend (1 Hour)
+            </div>
+
+            <div class="chart-container">
+
+                <canvas data-el="windDirectionChart">
+                </canvas>
+
+            </div>
+
+        </section>
+
+    </template>
+
+    <template data-widget-template="wind-speed">
+
+        <section class="widget" data-sensor="windSpeed">
+
+            <h2>
+                Wind Speed
+                <span class="widget-station" data-el="stationBadge" hidden></span>
+            </h2>
+
+            <div class="dial">
+
+                <svg
+                    data-el="windGaugeSVG"
+                    width="320"
+                    height="320"
+                    viewBox="-40 -40 320 320">
+                    <defs>
+                        <mask id="gauge-cutout-mask">
+                            <rect x="-40" y="-40" width="320" height="320" fill="white" />
+                            <polygon points="120,120 -40,280 280,280" fill="black" />
+                        </mask>
+                    </defs>
+                    <circle
+                        cx="120"
+                        cy="120"
+                        r="105"
+                        class="dial-ring"
+                        mask="url(#gauge-cutout-mask)" />
+
+                </svg>
+
+                <div class="speed-needle" data-el="speedNeedle"></div>
+
+                <div class="hub"></div>
+
+                <div class="dial-readout">
+
+                    <span data-el="speedValue">
+                        0.0 kts
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="wind-speed-stats">
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        1 MIN AVG
+                    </div>
+
+                    <div
+                        data-el="avgSpeed1min"
+                        class="stat-value">
+
+                        0.0
+
+                    </div>
+
+                </div>
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        10 MIN AVG
+                    </div>
+
+                    <div
+                        data-el="avgSpeed10min"
+                        class="stat-value">
+
+                        0.0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="wind-speed-stats wind-gust-stats">
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        1 MIN GUST
+                    </div>
+
+                    <div
+                        data-el="gustSpeed1min"
+                        class="stat-value">
+
+                        N/A
+
+                    </div>
+
+                </div>
+
+                <div class="stat-box stat-good">
+
+                    <div class="stat-title">
+                        10 MIN GUST
+                    </div>
+
+                    <div
+                        data-el="gustSpeed10min"
+                        class="stat-value">
+
+                        N/A
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </template>
+
+    <template data-widget-template="wind-speed-trend">
+
+        <section class="widget" data-sensor="windSpeed">
+
+            <h2>
+                Wind Speed Trend
+                <span class="widget-station" data-el="stationBadge" hidden></span>
+            </h2>
+
+            <div class="chart-title">
+                Wind Speed Trend (1 Hour)
+            </div>
+
+            <div class="chart-container">
+
+                <canvas data-el="windSpeedChart">
+                </canvas>
+
+            </div>
+
+        </section>
+
+    </template>
+
+    <template data-widget-template="environmental">
+
+        <section class="widget sensor-summary" data-sensor-group>
+            <div class="sensor-summary-head">
+                <div>
+                    <span class="sensor-kicker">LIVE MEASUREMENTS</span>
+                    <h2>Environmental Readings
+                        <span class="widget-station" data-el="stationBadge" hidden></span>
+                    </h2>
+                </div>
+                <span class="sensor-count">04 CHANNELS</span>
+            </div>
+
+            <div class="sensor-reading-grid">
+                <div class="sensor-reading sensor-reading-field" data-sensor="electricField">
+                    <h3>Electric Field</h3>
+                    <div data-el="field" class="small-value good">0.0 kV/m</div>
+                </div>
+                <div class="sensor-reading sensor-reading-temperature" data-sensor="temperature">
+                    <h3>Temperature</h3>
+                    <div data-el="temp" class="small-value good">-- °C</div>
+                </div>
+                <div class="sensor-reading sensor-reading-humidity" data-sensor="humidity">
+                    <h3>Humidity</h3>
+                    <div data-el="humidity" class="small-value good">-- %</div>
+                </div>
+                <div class="sensor-reading sensor-reading-pressure" data-sensor="pressure">
+                    <h3>Pressure</h3>
+                    <div data-el="pressure" class="small-value good">-- hPa</div>
+                </div>
+            </div>
+        </section>
+
+    </template>
+
+    <template data-widget-template="active-alerts">
+
+        <section class="widget">
+
+            <h2>
+                Active Alerts
+                <span class="widget-station" data-el="stationBadge" hidden></span>
+            </h2>
+
+            <div data-el="alerts">
+                No active alerts
+            </div>
+
+        </section>
+
+    </template>
+
+    <template data-widget-template="station-overview">
+
+        <section class="widget station-overview-widget">
+            <h2>All Locations</h2>
+            <div data-el="stationOverview" class="station-overview">Loading locations...</div>
+        </section>
+
+    </template>
+
+    <template data-widget-template="station-health">
+
+        <section class="widget station-health-widget">
+            <h2>Station Health</h2>
+            <div data-el="stationHealth" class="station-health-list">
+                Loading stations...
+            </div>
+        </section>
+
+    </template>
+
+    <template data-widget-template="sensor-events">
+
+        <section class="widget">
+
+            <h2>
+                Sensor Events
+                <span class="widget-station" data-el="stationBadge" hidden></span>
+            </h2>
+
+            <div data-el="sensorEvents">
+            </div>
+
+        </section>
+
+    </template>
+
+    <script>
+document.write(
+    '<script src="app.js?t=' +
+    Date.now() +
+    '"><\/script>'
+);
+</script>
+
+</body>
+</html>
